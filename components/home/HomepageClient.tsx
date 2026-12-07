@@ -11,6 +11,7 @@ import {
   EVENT_CATEGORIES,
 } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WaterLetters } from "@/components/WaterLetters";
 
 // ─── data ────────────────────────────────────────────────────────────────────
 
@@ -202,17 +203,19 @@ export default function HomepageClient() {
           className="mx-auto max-w-[1440px]"
           style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
         >
-          <p className="mb-4 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
-            Welcome to Damview
-          </p>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h2
+              <WaterLetters
+                text="Welcome to Damview"
+                as="h2"
+                className="font-serif text-[clamp(2.25rem,1.6rem+2.2vw,2.9rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink"
+              />
+              <p
                 data-reveal
-                className="font-serif text-[clamp(2rem,1.4rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink text-balance"
+                className="mt-5 font-serif text-[1.1rem] font-light italic leading-relaxed text-ink/60"
               >
                 Your place to unwind, connect and enjoy.
-              </h2>
+              </p>
               <p data-reveal className="mt-7 max-w-sm text-[1rem] leading-relaxed text-ink/70">
                 Whether you are visiting for a relaxing afternoon, spending time with family,
                 enjoying an outing with friends or planning a special occasion, Damview brings
