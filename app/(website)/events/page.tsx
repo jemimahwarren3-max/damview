@@ -1,38 +1,39 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero } from "@/components/shared/PageHero";
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { EventEnquiryForm } from "@/components/booking/EventEnquiryForm";
-import { PaymentNote } from "@/components/shared/PaymentNote";
-import { EVENT_CATEGORIES, SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
+import { EVENT_CATEGORIES, SITE_NAME, SITE_URL, LOCAL_BUSINESS, CONTACT_NUMBERS } from "@/lib/constants";
+import { EventEnquiry } from "@/components/events/EventEnquiry";
 
 export const metadata: Metadata = {
-  title: "Event Venue in Chitungwiza - Birthdays, Weddings & Functions at Damview",
+  title: "Event Venue in Chitungwiza — Birthdays, Weddings and Functions | Damview Resort",
   description:
-    "Event venue in Chitungwiza and near Harare. Host birthdays, weddings, graduations and corporate events at Damview Resort. Gazebos, DJ, dance floor, dam views. Free quotation.",
+    "Host birthdays, weddings, graduations and corporate events at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and dam views. Contact us for a free quotation.",
   openGraph: {
-    title: `Event Venue in Chitungwiza - Birthdays, Weddings & Functions | ${SITE_NAME}`,
+    title: `Event Venue in Chitungwiza — Birthdays, Weddings and Functions | ${SITE_NAME}`,
     description:
-      "Event venue in Chitungwiza and near Harare. Host birthdays, weddings, graduations and corporate events at Damview Resort. Gazebos, DJ, dance floor, dam views. Free quotation.",
-    url: "/events",
+      "Birthdays, weddings, graduations and corporate events at Damview Resort. Gazebos, DJ, dance floor and dam views. Free quotation.",
+    url: `${SITE_URL}/events`,
   },
   alternates: { canonical: `${SITE_URL}/events` },
 };
 
-const SHOWCASE = [
-  {
-    image: "https://images.pexels.com/photos/14988950/pexels-photo-14988950.jpeg?auto=compress&cs=tinysrgb&w=900",
-    caption: "Birthdays & Celebrations",
-  },
-  {
-    image: "https://images.pexels.com/photos/30049861/pexels-photo-30049861.jpeg?auto=compress&cs=tinysrgb&w=900",
-    caption: "Family Gatherings",
-  },
-  {
-    image: "https://images.pexels.com/photos/35516036/pexels-photo-35516036.jpeg?auto=compress&cs=tinysrgb&w=900",
-    caption: "Private Functions",
-  },
+const EVENT_TYPES = [
+  { name: "Birthdays", desc: "Mark the day with people who matter, in a setting that makes it unforgettable." },
+  { name: "Graduations", desc: "Celebrate the achievement with family and friends at a venue that matches the occasion." },
+  { name: "Family gatherings", desc: "Space, food and activities that bring the whole family together." },
+  { name: "Private parties", desc: "Your party, your way. We set the scene." },
+  { name: "Corporate and group events", desc: "Team days, company functions and group outings with the full resort on hand." },
+  { name: "Weddings", desc: "A dam-side setting, gazebos, dance floor and views that speak for themselves." },
+] as const;
+
+const VENUE_FEATURES = [
+  "Outdoor gazebos and seating",
+  "Swimming pool access",
+  "Resident DJ and dance floor",
+  "Fully stocked bar",
+  "Butchery and braai",
+  "Scenic dam-side views",
+  "Ample parking",
+  "On-site accommodation for guests",
 ];
 
 export default function EventsPage() {
@@ -40,81 +41,150 @@ export default function EventsPage() {
     "@context": "https://schema.org",
     "@type": "EventVenue",
     "@id": `${SITE_URL}/events#venue`,
-    name: "Damview Resort Event Venue — Chitungwiza",
-    description: "Host birthdays, weddings, graduations, corporate events and private functions at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and dam views. 30 minutes from Harare.",
+    name: "Damview Resort Event Venue",
+    description:
+      "Host birthdays, weddings, graduations, corporate events and private functions at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and dam views.",
     url: `${SITE_URL}/events`,
     telephone: LOCAL_BUSINESS.telephone,
     address: LOCAL_BUSINESS.address,
     geo: LOCAL_BUSINESS.geo,
-    areaServed: LOCAL_BUSINESS.areaServed,
-    hasMap: LOCAL_BUSINESS.hasMap,
-    provider: { "@id": `${SITE_URL}/#resort` },
   };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHero
-        eyebrow="Events & Celebrations"
-        title="Damview isn't just a place to visit. It's a place to celebrate."
-        subtitle="Birthdays, graduations, family gatherings, private parties, corporate get-togethers and weddings, set against our pool, gazebos and open grounds."
-        image="https://images.pexels.com/photos/35516036/pexels-photo-35516036.jpeg?auto=compress&cs=tinysrgb&w=1600"
-      />
 
-      {/* Elegant asymmetrical showcase */}
-      <section className="bg-dv-ivory py-20">
-        <Container>
-          <span className="font-script text-3xl text-dv-gold">for every occasion</span>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {SHOWCASE.map((item, index) => (
+      {/* ── HERO ───────────────────────────────────────────────────────── */}
+      <section className="relative h-[70vh] min-h-[480px] overflow-hidden bg-ink">
+        <Image
+          src="/images/resort/damview-water-3.jpg"
+          alt="Damview Resort event venue"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-ink/60" />
+        <div
+          className="absolute inset-0 flex flex-col justify-end pb-16"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="mx-auto w-full max-w-[1440px]">
+            <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/50">
+              Events and Celebrations
+            </p>
+            <h1 className="max-w-3xl font-serif text-[clamp(2.25rem,1.5rem+3vw,4.5rem)] font-light leading-[1.05] tracking-[-0.02em] text-cream text-balance">
+              Damview is not just a place to visit. It is a place to celebrate.
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      {/* ── EVENT TYPES — INDEX ROWS ────────────────────────────────────── */}
+      <section className="bg-paper py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+            What We Host
+          </p>
+          <h2 className="mb-16 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+            For every occasion.
+          </h2>
+
+          <div className="divide-y divide-ink/10">
+            {EVENT_TYPES.map((type, i) => (
               <div
-                key={item.caption}
-                className={`relative overflow-hidden rounded-sm ${index === 1 ? "aspect-[3/4] sm:mt-10" : "aspect-[4/5]"}`}
+                key={type.name}
+                className="grid grid-cols-1 gap-2 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8"
               >
-                <Image src={item.image} alt={item.caption} fill className="object-cover" />
-                <span className="absolute inset-x-0 bottom-0 bg-dv-forest/80 px-3 py-2 text-center font-serif text-dv-ivory">
-                  {item.caption}
+                <span className="font-sans text-[11px] font-medium text-ink/30 sm:col-span-1">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
+                <h3 className="font-serif text-[1.4rem] font-light text-ink sm:col-span-4">
+                  {type.name}
+                </h3>
+                <p className="max-w-md font-sans text-[14px] leading-relaxed text-ink/55 sm:col-span-7">
+                  {type.desc}
+                </p>
               </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="py-12">
-        <Container className="flex flex-col items-center gap-6">
-          <div className="flex flex-wrap justify-center gap-2">
-            {EVENT_CATEGORIES.map((category) => (
-              <span
-                key={category}
-                className="rounded-full border border-dv-gold/50 px-4 py-1.5 text-sm font-medium text-dv-forest"
-              >
-                {category}
+      {/* ── VENUE FEATURES ─────────────────────────────────────────────── */}
+      <section className="bg-forest py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/40">
+                The Venue
+              </p>
+              <h2 className="mb-6 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-cream">
+                Everything in one place.
+              </h2>
+              <p className="mb-12 max-w-sm font-sans text-[15px] leading-relaxed text-cream/55">
+                Gazebos and outdoor seating, a resident DJ and dance floor, and scenic spots for
+                your photos, all part of hosting with us.
+              </p>
+              <div className="divide-y divide-white-soft/10">
+                {VENUE_FEATURES.map((feature, i) => (
+                  <div key={feature} className="flex items-center gap-6 py-4">
+                    <span className="font-sans text-[11px] font-medium text-cream/25">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-sans text-[15px] text-cream/80">{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* photo placeholder — no real Damview event photos yet */}
+            <div
+              className="flex items-center justify-center"
+              style={{ background: "rgb(22 41 29 / 40%)", minHeight: "400px" }}
+            >
+              <span className="px-6 text-center font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-cream/25">
+                Photo needed: Damview events and functions
               </span>
-            ))}
+            </div>
           </div>
-          <p className="max-w-lg text-center text-sm text-dv-black/70">
-            Gazebos and outdoor seating, a resident DJ and dance floor, and scenic spots for your
-            photos, all part of hosting with us.
-          </p>
-        </Container>
+        </div>
       </section>
 
-      <section className="bg-dv-forest py-20">
-        <Container className="max-w-2xl">
-          <SectionHeading
-            eyebrow="Request a Quotation"
-            title="Tell us about your event."
-            subtitle="Share a few details and our team will put together a custom quotation."
-            className="[&_h2]:text-dv-ivory [&_p]:text-dv-cream/80 [&_span]:text-dv-sunshine"
-          />
-          <div className="mt-8 rounded-2xl bg-dv-ivory p-6 sm:p-8">
-            <EventEnquiryForm />
-            <PaymentNote />
+      {/* ── ENQUIRY ────────────────────────────────────────────────────── */}
+      <section className="bg-cream py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+                Request a Quotation
+              </p>
+              <h2 className="mb-6 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+                Tell us about your event.
+              </h2>
+              <p className="font-sans text-[15px] leading-relaxed text-ink/55">
+                Share a few details and we will send you a custom quotation on WhatsApp.
+              </p>
+            </div>
+
+            <EventEnquiry
+              eventTypes={EVENT_TYPES.map((e) => e.name)}
+              whatsappNumber={CONTACT_NUMBERS.primary}
+            />
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );
