@@ -1,34 +1,27 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/shared/PageHero";
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { PriceDisplay } from "@/components/shared/PriceDisplay";
-import { AccommodationEnquiryForm } from "@/components/booking/AccommodationEnquiryForm";
-import { PaymentNote } from "@/components/shared/PaymentNote";
 import { getRoomBlocks, ROOM_IMAGE } from "@/lib/data/rooms";
-import { SITE_NAME, LODGE_HOURLY_RATE, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS, LODGE_HOURLY_RATE, CONTACT_NUMBERS } from "@/lib/constants";
+import { AccommodationEnquiry } from "@/components/accommodation/AccommodationEnquiry";
 
 export const metadata: Metadata = {
-  title: "Lodges in Chitungwiza - Book a Stay From $25 | Damview Resort",
+  title: "Lodges in Chitungwiza — Book a Stay From $25 | Damview Resort",
   description:
-    "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
+    "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5 per hour. Dam-side accommodation at Damview Resort, Chikwanha, Seke Road.",
   openGraph: {
-    title: `Lodges in Chitungwiza - Book a Stay From $25 | ${SITE_NAME}`,
+    title: `Lodges in Chitungwiza — Book a Stay From $25 | ${SITE_NAME}`,
     description:
-      "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
-    url: "/accommodation",
+      "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5 per hour. Dam-side accommodation at Damview Resort.",
+    url: `${SITE_URL}/accommodation`,
   },
   alternates: { canonical: `${SITE_URL}/accommodation` },
 };
 
 const REAL_ROOM_PHOTOS = [
-  "/images/accommodation/real/room-1.jpg",
-  "/images/accommodation/real/room-2.jpg",
-  "/images/accommodation/real/room-3.jpg",
-  "/images/accommodation/real/room-4.jpg",
+  { src: "/images/accommodation/real/room-1.jpg", alt: "Inside a Damview lodge room" },
+  { src: "/images/accommodation/real/room-2.jpg", alt: "Inside a Damview lodge room" },
+  { src: "/images/accommodation/real/room-3.jpg", alt: "Inside a Damview lodge room" },
+  { src: "/images/accommodation/real/room-4.jpg", alt: "Inside a Damview lodge room" },
 ];
 
 export default async function AccommodationPage() {
@@ -38,18 +31,17 @@ export default async function AccommodationPage() {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     "@id": `${SITE_URL}/accommodation#service`,
-    name: "Damview Resort Accommodation & Lodges — Chitungwiza",
-    description: "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5/hr. 30 minutes from Harare on Seke Road, Chikwanha. Comfortable, private lodges at Damview Resort.",
+    name: "Damview Resort Accommodation and Lodges",
+    description:
+      "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5 per hour. Comfortable, private lodges at Damview Resort on Seke Road, Chikwanha.",
     url: `${SITE_URL}/accommodation`,
     telephone: LOCAL_BUSINESS.telephone,
     address: LOCAL_BUSINESS.address,
     geo: LOCAL_BUSINESS.geo,
     areaServed: LOCAL_BUSINESS.areaServed,
     openingHours: LOCAL_BUSINESS.openingHours,
-    hasMap: LOCAL_BUSINESS.hasMap,
     priceRange: "$",
     currenciesAccepted: "USD",
-    provider: { "@id": `${SITE_URL}/#resort` },
   };
 
   return (
@@ -58,73 +50,137 @@ export default async function AccommodationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-<PageHero
-        eyebrow="Accommodation & Lodges"
-        title="Find Your Stay."
-        subtitle="For a proper break from the everyday."
-        image={ROOM_IMAGE}
-      />
 
-      <section className="py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Our Lodges"
-            title="Choose your block."
-            subtitle={`Day rates are per 12-hour stay. An hourly rate of $${LODGE_HOURLY_RATE} is also available.`}
-          />
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {roomBlocks.map((block) => (
-              <Link
-                key={block.id}
-                href={`/accommodation/${block.id}`}
-                className="flex items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-dv-pool"
-              >
-                <div>
-                  <h3 className="font-serif text-xl text-dv-forest">{block.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {block.displayName} &middot; {block.stayDurationHours}-hour stay
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-dv-pool">
-                    View details <ArrowRight size={12} />
-                  </span>
-                </div>
-                <PriceDisplay amount={block.ratePerStay} unit={`${block.stayDurationHours}hr stay`} />
-              </Link>
-            ))}
+      {/* ── HERO ───────────────────────────────────────────────────────────── */}
+      <section className="relative h-[70vh] min-h-[480px] overflow-hidden bg-ink">
+        <Image
+          src={ROOM_IMAGE}
+          alt="Inside a Damview lodge room"
+          fill
+          priority
+          className="object-cover object-[center_30%]"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-ink/50" />
+        <div
+          className="absolute inset-0 flex flex-col justify-end pb-16"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="mx-auto w-full max-w-[1440px]">
+            <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/50">
+              Accommodation
+            </p>
+            <h1 className="font-serif text-[clamp(2.5rem,2rem+3vw,5rem)] font-light leading-[1.05] tracking-[-0.02em] text-cream">
+              Find your stay.
+            </h1>
+            <p className="mt-4 font-serif text-[1.1rem] font-light italic text-cream/70">
+              For a proper break from the everyday.
+            </p>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="py-20">
-        <Container>
-          <SectionHeading eyebrow="See For Yourself" title="Inside our rooms." subtitle="Real photos from our rooms, not stock images." />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {REAL_ROOM_PHOTOS.map((src) => (
-              <div key={src} className="relative aspect-[3/4] overflow-hidden rounded-xl">
-                <Image src={src} alt="Inside a Damview lodge room" fill className="object-cover object-[center_30%]" />
+      {/* ── BLOCKS ─────────────────────────────────────────────────────────── */}
+      <section className="bg-paper py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+            Our Lodges
+          </p>
+          <h2 className="mb-4 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+            Choose your block.
+          </h2>
+          <p className="mb-14 max-w-lg font-sans text-[15px] leading-relaxed text-ink/60">
+            Day rates are per 12-hour stay. An hourly rate of ${LODGE_HOURLY_RATE} per hour is also
+            available (minimum 2 hours).
+          </p>
+
+          <div className="divide-y divide-ink/10">
+            {roomBlocks.map((block, i) => (
+              <div key={block.id} className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-baseline gap-5">
+                  <span className="font-sans text-[11px] font-medium text-ink/30">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-serif text-[1.5rem] font-light text-ink">{block.name}</h3>
+                    <p className="mt-0.5 font-sans text-[14px] text-ink/50">{block.displayName}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-8 sm:gap-16">
+                  <div className="text-right">
+                    <span className="font-serif text-[2rem] font-light text-forest">${block.ratePerStay}</span>
+                    <span className="ml-1 font-sans text-[13px] text-ink/40">/ {block.stayDurationHours}hr stay</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="font-serif text-[1.4rem] font-light text-ink/50">${LODGE_HOURLY_RATE}</span>
+                    <span className="ml-1 font-sans text-[13px] text-ink/40">/ hr</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="bg-dv-cream py-20">
-        <Container className="flex flex-wrap gap-12">
-          <div className="relative h-[360px] flex-1 min-w-[280px] overflow-hidden rounded-2xl">
-            <Image src={ROOM_IMAGE} alt="A Damview lodge room" fill className="object-cover" />
+      {/* ── PHOTOS ─────────────────────────────────────────────────────────── */}
+      <section className="bg-cream py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+            See For Yourself
+          </p>
+          <h2 className="mb-14 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+            Inside our rooms.
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {REAL_ROOM_PHOTOS.map(({ src, alt }) => (
+              <div key={src} className="relative aspect-[3/4] overflow-hidden">
+                <Image src={src} alt={alt} fill className="object-cover object-[center_30%] transition-transform duration-[1.2s] hover:scale-105" />
+              </div>
+            ))}
           </div>
-          <div className="flex-1 min-w-[280px]">
-            <SectionHeading
-              eyebrow="Make an Enquiry"
-              title="Tell us what you need, we'll confirm availability."
-              subtitle="No account needed. Our team will reply directly to confirm your stay."
-            />
-            <div className="mt-8">
-              <AccommodationEnquiryForm blocks={roomBlocks} />
-              <PaymentNote />
+        </div>
+      </section>
+
+      {/* ── ENQUIRY ────────────────────────────────────────────────────────── */}
+      <section className="bg-forest py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/40">
+                Make an Enquiry
+              </p>
+              <h2 className="mb-6 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-cream">
+                Tell us what you need, we will confirm availability.
+              </h2>
+              <p className="font-sans text-[15px] leading-relaxed text-cream/60">
+                Fill in the form and we will open a WhatsApp chat with your enquiry ready to send.
+                Our team will reply directly to confirm your stay.
+              </p>
+              <div className="mt-10 space-y-4 border-t border-white-soft/10 pt-10">
+                {roomBlocks.map((block) => (
+                  <div key={block.id} className="flex items-center justify-between">
+                    <span className="font-sans text-[14px] text-cream/70">{block.name} &mdash; {block.displayName}</span>
+                    <span className="font-sans text-[14px] font-medium text-cream">${block.ratePerStay} / 12hr</span>
+                  </div>
+                ))}
+              </div>
             </div>
+
+            <AccommodationEnquiry
+              blocks={roomBlocks}
+              whatsappNumber={CONTACT_NUMBERS.primary}
+            />
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );
