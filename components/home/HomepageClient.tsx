@@ -161,7 +161,7 @@ export default function HomepageClient() {
           style={{ willChange: "transform" }}
         >
           <Image
-            src="/images/resort/damview-sunset.jpg"
+            src="/images/resort/damview-dam-sunset.png"
             alt="Golden sunset over the Damview dam, Chitungwiza"
             fill
             priority
