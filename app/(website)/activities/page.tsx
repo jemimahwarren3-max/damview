@@ -22,13 +22,13 @@ const SPORTS_ACADEMY = {
 };
 
 export const metadata: Metadata = {
-  title: "Outdoor Activities in Chitungwiza - Quad Bikes, Horse Riding & More",
+  title: "Outdoor Activities Near Harare - Quad Bikes, Horse Riding & More in Chitungwiza",
   description:
-    "Quad biking, horse riding, zip lines, trampolines, pool tables, boat cruises and pedal boats at Damview Resort, Chitungwiza. Activities from $3pp. Kids' football academy on Saturdays.",
+    "Quad bikes, horse riding, zip lines, trampolines, pool tables and boat cruises at Damview Resort, Chitungwiza. Activities from $3pp. 30 minutes from Harare on Seke Road.",
   openGraph: {
-    title: `Outdoor Activities in Chitungwiza - Quad Bikes, Horse Riding & More | ${SITE_NAME}`,
+    title: `Outdoor Activities Near Harare - Quad Bikes, Horse Riding & More | ${SITE_NAME}`,
     description:
-      "Quad biking, horse riding, zip lines, trampolines, pool tables, boat cruises and pedal boats at Damview Resort, Chitungwiza. Activities from $3pp.",
+      "Quad bikes, horse riding, zip lines, trampolines, pool tables and boat cruises at Damview Resort, Chitungwiza. Activities from $3pp. 30 minutes from Harare.",
     url: "/activities",
   },
   alternates: { canonical: `${SITE_URL}/activities` },

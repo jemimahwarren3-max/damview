@@ -9,16 +9,16 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { AccommodationEnquiryForm } from "@/components/booking/AccommodationEnquiryForm";
 import { PaymentNote } from "@/components/shared/PaymentNote";
 import { getRoomBlocks, ROOM_IMAGE } from "@/lib/data/rooms";
-import { SITE_NAME, LODGE_HOURLY_RATE, SITE_URL } from "@/lib/constants";
+import { SITE_NAME, LODGE_HOURLY_RATE, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Accommodation & Lodges in Chitungwiza - Book a Stay",
+  title: "Lodges in Chitungwiza - Book a Stay From $25 | Damview Resort",
   description:
-    "Book a lodge at Damview Resort, Chitungwiza from $25 per 12-hour stay or $5/hr. Comfortable dam-side lodges in Chikwanha, Zimbabwe. Enquire today.",
+    "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
   openGraph: {
-    title: `Accommodation & Lodges in Chitungwiza - Book a Stay | ${SITE_NAME}`,
+    title: `Lodges in Chitungwiza - Book a Stay From $25 | ${SITE_NAME}`,
     description:
-      "Book a lodge at Damview Resort, Chitungwiza from $25 per 12-hour stay or $5/hr. Comfortable dam-side lodges in Chikwanha, Zimbabwe. Enquire today.",
+      "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
     url: "/accommodation",
   },
   alternates: { canonical: `${SITE_URL}/accommodation` },
@@ -38,9 +38,15 @@ export default async function AccommodationPage() {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     "@id": `${SITE_URL}/accommodation#service`,
-    name: "Damview Resort Accommodation & Lodges",
-    description: "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5 per hour. Comfortable accommodation at Damview Resort in Chikwanha, Zimbabwe.",
+    name: "Damview Resort Accommodation & Lodges — Chitungwiza",
+    description: "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5/hr. 30 minutes from Harare on Seke Road, Chikwanha. Comfortable, private lodges at Damview Resort.",
     url: `${SITE_URL}/accommodation`,
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
     priceRange: "$",
     currenciesAccepted: "USD",
     provider: { "@id": `${SITE_URL}/#resort` },

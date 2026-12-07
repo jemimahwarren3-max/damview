@@ -5,16 +5,16 @@ import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { EventEnquiryForm } from "@/components/booking/EventEnquiryForm";
 import { PaymentNote } from "@/components/shared/PaymentNote";
-import { EVENT_CATEGORIES, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { EVENT_CATEGORIES, SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Events & Celebrations in Chitungwiza - Hire a Venue at Damview",
+  title: "Event Venue in Chitungwiza - Birthdays, Weddings & Functions at Damview",
   description:
-    "Host your birthday, wedding, graduation or corporate event at Damview Resort, Chitungwiza. Gazebos, DJ, dance floor and scenic dam views. Request a free quotation.",
+    "Event venue in Chitungwiza and near Harare. Host birthdays, weddings, graduations and corporate events at Damview Resort. Gazebos, DJ, dance floor, dam views. Free quotation.",
   openGraph: {
-    title: `Events & Celebrations in Chitungwiza - Hire a Venue at Damview | ${SITE_NAME}`,
+    title: `Event Venue in Chitungwiza - Birthdays, Weddings & Functions | ${SITE_NAME}`,
     description:
-      "Host your birthday, wedding, graduation or corporate event at Damview Resort, Chitungwiza. Gazebos, DJ, dance floor and scenic dam views. Request a free quotation.",
+      "Event venue in Chitungwiza and near Harare. Host birthdays, weddings, graduations and corporate events at Damview Resort. Gazebos, DJ, dance floor, dam views. Free quotation.",
     url: "/events",
   },
   alternates: { canonical: `${SITE_URL}/events` },
@@ -40,9 +40,14 @@ export default function EventsPage() {
     "@context": "https://schema.org",
     "@type": "EventVenue",
     "@id": `${SITE_URL}/events#venue`,
-    name: "Damview Resort Event Venue",
-    description: "Host birthdays, weddings, graduations, corporate events and private functions at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and scenic dam views.",
+    name: "Damview Resort Event Venue — Chitungwiza",
+    description: "Host birthdays, weddings, graduations, corporate events and private functions at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and dam views. 30 minutes from Harare.",
     url: `${SITE_URL}/events`,
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    hasMap: LOCAL_BUSINESS.hasMap,
     provider: { "@id": `${SITE_URL}/#resort` },
   };
   return (

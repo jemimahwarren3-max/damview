@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { Fraunces, Inter, Bebas_Neue, Caveat } from "next/font/google";
-import { SITE_NAME, SITE_URL, SOCIAL_LINKS, WEBSITE_NAV } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS, WEBSITE_NAV, LOCAL_BUSINESS } from "@/lib/constants";
 import ToastProvider from "@/components/ui/ToastProvider";
 import "./globals.css";
 
@@ -29,7 +29,7 @@ const caveat = Caveat({
 });
 
 const DESCRIPTION =
-  "Damview Resort in Chitungwiza, Zimbabwe - lodges from $25, swimming pool, bar and restaurant, 24/7 gym, boat cruises, quad bikes and outdoor activities on the dam in Chikwanha. Entrance from $2.";
+  "Damview Resort in Chitungwiza, Zimbabwe — 30 minutes from Harare. Lodges from $25, swimming pool, bar and restaurant, 24/7 gym, boat cruises, quad bikes and outdoor activities on the dam. Entrance from $2.";
 const SHARE_IMAGE = "/images/resort/damview-sunset.jpg";
 
 export const metadata: Metadata = {
@@ -42,14 +42,23 @@ export const metadata: Metadata = {
   keywords: [
     "Damview Resort",
     "resort Chitungwiza",
-    "resort Zimbabwe",
+    "resort near Harare",
+    "day resort near Harare",
     "accommodation Chitungwiza",
-    "day resort Zimbabwe",
+    "lodge Chitungwiza",
+    "lodge near Harare",
+    "gym Chitungwiza",
+    "24 hour gym Chitungwiza",
+    "gym near Harare",
+    "bar Chitungwiza",
+    "restaurant Chitungwiza",
     "swimming pool Chitungwiza",
-    "lodge Chikwanha",
-    "outdoor activities Zimbabwe",
+    "outdoor activities Chitungwiza",
+    "outdoor activities near Harare",
+    "event venue Chitungwiza",
     "dam resort Harare",
     "Chikwanha resort",
+    "resort Zimbabwe",
   ],
   authors: [{ name: "Damview Resort" }],
   robots: {
@@ -86,31 +95,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Resort",
+        "@type": ["Resort", "LodgingBusiness"],
         "@id": `${SITE_URL}/#resort`,
         name: "Damview Resort",
         description:
-          "Dam-side resort in Chitungwiza, Zimbabwe featuring lodges, swimming pool, bar and restaurant, 24/7 gym, boat cruises and outdoor activities.",
+          "Dam-side resort in Chitungwiza, Zimbabwe, 30 minutes from Harare. Lodges from $25, swimming pool, bar and restaurant, 24/7 gym, boat cruises and outdoor activities on the dam.",
         url: SITE_URL,
-        telephone: "+263774446001",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "242 Guzha Seke Road, Chikwanha",
-          addressLocality: "Chitungwiza",
-          addressRegion: "Harare Province",
-          addressCountry: "ZW",
-        },
-        openingHours: "Mo-Su 00:00-23:59",
-        priceRange: "$$",
+        telephone: LOCAL_BUSINESS.telephone,
+        address: LOCAL_BUSINESS.address,
+        geo: LOCAL_BUSINESS.geo,
+        areaServed: LOCAL_BUSINESS.areaServed,
+        openingHours: LOCAL_BUSINESS.openingHours,
+        hasMap: LOCAL_BUSINESS.hasMap,
+        priceRange: "$",
         currenciesAccepted: "USD",
         amenityFeature: [
           { "@type": "LocationFeatureSpecification", name: "Swimming Pool", value: true },
           { "@type": "LocationFeatureSpecification", name: "Bar & Restaurant", value: true },
-          { "@type": "LocationFeatureSpecification", name: "Gym", value: true },
+          { "@type": "LocationFeatureSpecification", name: "24-Hour Gym", value: true },
           { "@type": "LocationFeatureSpecification", name: "Boat Cruises", value: true },
           { "@type": "LocationFeatureSpecification", name: "Quad Bikes", value: true },
           { "@type": "LocationFeatureSpecification", name: "Events Venue", value: true },
           { "@type": "LocationFeatureSpecification", name: "Free Parking", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Lodges", value: true },
         ],
         sameAs: [SOCIAL_LINKS.facebook],
         image: `${SITE_URL}${SHARE_IMAGE}`,

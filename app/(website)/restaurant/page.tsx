@@ -6,16 +6,16 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { StickerBadge } from "@/components/shared/StickerBadge";
 import { getMenu, RESTAURANT_IMAGE } from "@/lib/data/menu";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Bar & Restaurant in Chitungwiza - Dam Food Bar",
+  title: "Bar & Restaurant in Chitungwiza - Dam Food Bar at Damview",
   description:
-    "Dam Food Bar at Damview Resort, Chitungwiza: fully stocked bar, wine specials, butchery, braai stand and a menu that keeps going. Open daily on the waterfront.",
+    "Dam Food Bar: bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai. 30 minutes from Harare on Seke Road, Chikwanha.",
   openGraph: {
     title: `Bar & Restaurant in Chitungwiza - Dam Food Bar | ${SITE_NAME}`,
     description:
-      "Dam Food Bar at Damview Resort, Chitungwiza: fully stocked bar, wine specials, butchery, braai stand and a menu that keeps going. Open daily on the waterfront.",
+      "Dam Food Bar: bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai. 30 minutes from Harare on Seke Road, Chikwanha.",
     url: "/restaurant",
   },
   alternates: { canonical: `${SITE_URL}/restaurant` },
@@ -25,13 +25,18 @@ export default async function RestaurantPage() {
   const { categories, items } = await getMenu();
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "FoodEstablishment",
+    "@type": ["BarOrPub", "FoodEstablishment"],
     "@id": `${SITE_URL}/restaurant#service`,
-    name: "Dam Food Bar at Damview Resort",
-    description: "Fully stocked bar, wine specials, butchery and braai at Damview Resort in Chitungwiza. The Dam Food Bar is open daily on the waterfront.",
+    name: "Dam Food Bar — Bar & Restaurant in Chitungwiza",
+    description: "Bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai at Damview Resort on Seke Road, Chikwanha. 30 minutes from Harare.",
     url: `${SITE_URL}/restaurant`,
     servesCuisine: ["Zimbabwean", "Braai", "Bar Food"],
-    openingHours: "Mo-Su 00:00-23:59",
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
     priceRange: "$",
     provider: { "@id": `${SITE_URL}/#resort` },
   };

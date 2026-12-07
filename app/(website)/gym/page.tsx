@@ -5,7 +5,7 @@ import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { getGymPackages, GYM_IMAGE } from "@/lib/data/gym";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 const WORKOUT_CLASSES = [
   "Zumba",
@@ -22,13 +22,13 @@ const WORKOUT_CLASSES = [
 ];
 
 export const metadata: Metadata = {
-  title: "Gym & Fitness Club in Chitungwiza - From $30/month",
+  title: "24-Hour Gym in Chitungwiza - Memberships From $30/month",
   description:
-    "Damview's Fitness Club in Chitungwiza: open 24/7 with full equipment, 11 workout classes and memberships from $30/month. Join today with a one-time $10 fee.",
+    "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
   openGraph: {
-    title: `Gym & Fitness Club in Chitungwiza - From $30/month | ${SITE_NAME}`,
+    title: `24-Hour Gym in Chitungwiza - Memberships From $30/month | ${SITE_NAME}`,
     description:
-      "Damview's Fitness Club in Chitungwiza: open 24/7 with full equipment, 11 workout classes and memberships from $30/month. Join today with a one-time $10 fee.",
+      "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
     url: "/gym",
   },
   alternates: { canonical: `${SITE_URL}/gym` },
@@ -39,12 +39,17 @@ export default async function GymPage() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
+    "@type": ["SportsActivityLocation", "HealthClub"],
     "@id": `${SITE_URL}/gym#service`,
-    name: "Damview's Fitness Club",
-    description: "24/7 gym in Chitungwiza with standard membership from $30/month. Includes 11 workout classes. Located at Damview Resort, Chikwanha.",
+    name: "Damview's Fitness Club — 24-Hour Gym in Chitungwiza",
+    description: "The only 24-hour gym in Chitungwiza. Memberships from $30/month with 11 workout classes. 30 minutes from Harare, at Damview Resort on Seke Road, Chikwanha.",
     url: `${SITE_URL}/gym`,
-    openingHours: "Mo-Su 00:00-23:59",
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
     priceRange: "$",
     provider: { "@id": `${SITE_URL}/#resort` },
   };

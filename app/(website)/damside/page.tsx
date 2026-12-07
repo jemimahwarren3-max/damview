@@ -10,13 +10,13 @@ import { getDamsideActivities } from "@/lib/data/activities";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Damside Experience - Boat Cruises & Waterfront Activities",
+  title: "Boat Cruises & Waterfront Activities in Chitungwiza - Damview Resort",
   description:
-    "Experience the waterfront at Damview Resort, Chitungwiza: boat cruises from $5pp, pedal boats from $3pp, gazebos and scenic sunset views on the dam in Chikwanha.",
+    "Boat cruises from $5pp, pedal boats from $3pp and scenic dam views at Damview Resort, Chitungwiza. 30 minutes from Harare — the best waterfront experience near Harare.",
   openGraph: {
-    title: `Damside Experience - Boat Cruises & Waterfront Activities | ${SITE_NAME}`,
+    title: `Boat Cruises & Waterfront Activities in Chitungwiza | ${SITE_NAME}`,
     description:
-      "Experience the waterfront at Damview Resort, Chitungwiza: boat cruises from $5pp, pedal boats from $3pp, gazebos and scenic sunset views on the dam in Chikwanha.",
+      "Boat cruises from $5pp, pedal boats from $3pp and scenic dam views at Damview Resort, Chitungwiza. 30 minutes from Harare — the best waterfront experience near Harare.",
     url: "/damside",
   },
   alternates: { canonical: `${SITE_URL}/damside` },
