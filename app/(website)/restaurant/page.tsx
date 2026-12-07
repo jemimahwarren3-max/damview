@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
@@ -6,18 +6,41 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { StickerBadge } from "@/components/shared/StickerBadge";
 import { getMenu, RESTAURANT_IMAGE } from "@/lib/data/menu";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Bar & Restaurant, ${SITE_NAME}`,
-  description: "The Dam Food Bar menu at Damview Resort, Chitungwiza.",
+  title: "Bar & Restaurant in Chitungwiza - Dam Food Bar",
+  description:
+    "Dam Food Bar at Damview Resort, Chitungwiza: fully stocked bar, wine specials, butchery, braai stand and a menu that keeps going. Open daily on the waterfront.",
+  openGraph: {
+    title: `Bar & Restaurant in Chitungwiza - Dam Food Bar | ${SITE_NAME}`,
+    description:
+      "Dam Food Bar at Damview Resort, Chitungwiza: fully stocked bar, wine specials, butchery, braai stand and a menu that keeps going. Open daily on the waterfront.",
+    url: "/restaurant",
+  },
+  alternates: { canonical: `${SITE_URL}/restaurant` },
 };
 
 export default async function RestaurantPage() {
   const { categories, items } = await getMenu();
-
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "@id": `${SITE_URL}/restaurant#service`,
+    name: "Dam Food Bar at Damview Resort",
+    description: "Fully stocked bar, wine specials, butchery and braai at Damview Resort in Chitungwiza. The Dam Food Bar is open daily on the waterfront.",
+    url: `${SITE_URL}/restaurant`,
+    servesCuisine: ["Zimbabwean", "Braai", "Bar Food"],
+    openingHours: "Mo-Su 00:00-23:59",
+    priceRange: "$",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
         eyebrow="Bar & Restaurant"
         title="Dam Food Bar"

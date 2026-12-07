@@ -1,4 +1,4 @@
-export * from "./enquiry";
+﻿export * from "./enquiry";
 export * from "./accommodation";
 export * from "./gym";
 export * from "./restaurant";
@@ -7,3 +7,4 @@ export * from "./events";
 export * from "./gallery";
 export * from "./review";
 export * from "./payment";
+export * from "./blog";

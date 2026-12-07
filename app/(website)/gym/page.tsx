@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { getGymPackages, GYM_IMAGE } from "@/lib/data/gym";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 const WORKOUT_CLASSES = [
   "Zumba",
@@ -22,15 +22,38 @@ const WORKOUT_CLASSES = [
 ];
 
 export const metadata: Metadata = {
-  title: `Damview's Fitness Club, ${SITE_NAME}`,
-  description: "Damview's Fitness Club - Standard membership from $30/month, plus Premium add-ons. A $10 one-time joining fee applies for new members.",
+  title: "Gym & Fitness Club in Chitungwiza - From $30/month",
+  description:
+    "Damview's Fitness Club in Chitungwiza: open 24/7 with full equipment, 11 workout classes and memberships from $30/month. Join today with a one-time $10 fee.",
+  openGraph: {
+    title: `Gym & Fitness Club in Chitungwiza - From $30/month | ${SITE_NAME}`,
+    description:
+      "Damview's Fitness Club in Chitungwiza: open 24/7 with full equipment, 11 workout classes and memberships from $30/month. Join today with a one-time $10 fee.",
+    url: "/gym",
+  },
+  alternates: { canonical: `${SITE_URL}/gym` },
 };
 
 export default async function GymPage() {
   const gymPackages = await getGymPackages();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    "@id": `${SITE_URL}/gym#service`,
+    name: "Damview's Fitness Club",
+    description: "24/7 gym in Chitungwiza with standard membership from $30/month. Includes 11 workout classes. Located at Damview Resort, Chikwanha.",
+    url: `${SITE_URL}/gym`,
+    openingHours: "Mo-Su 00:00-23:59",
+    priceRange: "$",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
         eyebrow="Damview's Fitness Club"
         title="More than a gym. It's a lifestyle."

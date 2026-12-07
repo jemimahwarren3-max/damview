@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   LayoutDashboard,
@@ -22,6 +22,7 @@ import {
   FileText,
   Dumbbell,
   MessageSquare,
+  Newspaper,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";

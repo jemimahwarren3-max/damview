@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Trophy, Clock, Users } from "lucide-react";
@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getAllActivities } from "@/lib/data/activities";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 // Damview Sports Academy is a separate kids' football programme, run on-site
 // but booked/contacted through its own numbers - from the real academy flyer.
@@ -22,8 +22,16 @@ const SPORTS_ACADEMY = {
 };
 
 export const metadata: Metadata = {
-  title: `Activities, ${SITE_NAME}`,
-  description: "Quad biking, horse riding, zip lines, trampolines, pool tables, boat cruises, pedal boats and more at Damview Resort.",
+  title: "Outdoor Activities in Chitungwiza - Quad Bikes, Horse Riding & More",
+  description:
+    "Quad biking, horse riding, zip lines, trampolines, pool tables, boat cruises and pedal boats at Damview Resort, Chitungwiza. Activities from $3pp. Kids' football academy on Saturdays.",
+  openGraph: {
+    title: `Outdoor Activities in Chitungwiza - Quad Bikes, Horse Riding & More | ${SITE_NAME}`,
+    description:
+      "Quad biking, horse riding, zip lines, trampolines, pool tables, boat cruises and pedal boats at Damview Resort, Chitungwiza. Activities from $3pp.",
+    url: "/activities",
+  },
+  alternates: { canonical: `${SITE_URL}/activities` },
 };
 
 export default async function ActivitiesPage() {

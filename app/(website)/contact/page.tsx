@@ -1,16 +1,24 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { MapPin, Clock3, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { FacebookIcon } from "@/components/shared/FacebookIcon";
-import { CONTACT_NUMBERS, LOCATION, SITE_NAME, ENTRANCE_FEE, SOCIAL_LINKS } from "@/lib/constants";
+import { CONTACT_NUMBERS, LOCATION, SITE_NAME, ENTRANCE_FEE, SOCIAL_LINKS, SITE_URL } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: `Contact & Location, ${SITE_NAME}`,
-  description: "Find and contact Damview Resort in Chikwanha, Chitungwiza.",
+  title: "Contact Damview Resort - Chitungwiza, Zimbabwe",
+  description:
+    "Contact Damview Resort in Chikwanha, Chitungwiza: call or WhatsApp 077 444 6001, open 24/7 along Seke Road next to Zuva Service Station. Entrance from $2.",
+  openGraph: {
+    title: `Contact Damview Resort - Chitungwiza, Zimbabwe | ${SITE_NAME}`,
+    description:
+      "Contact Damview Resort in Chikwanha, Chitungwiza: call or WhatsApp 077 444 6001, open 24/7 along Seke Road next to Zuva Service Station. Entrance from $2.",
+    url: "/contact",
+  },
+  alternates: { canonical: `${SITE_URL}/contact` },
 };
 
 export default function ContactPage() {

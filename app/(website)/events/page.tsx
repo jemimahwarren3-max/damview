@@ -1,15 +1,23 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { EventEnquiryForm } from "@/components/booking/EventEnquiryForm";
 import { PaymentNote } from "@/components/shared/PaymentNote";
-import { EVENT_CATEGORIES, SITE_NAME } from "@/lib/constants";
+import { EVENT_CATEGORIES, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Events & Celebrations, ${SITE_NAME}`,
-  description: "Birthdays, family gatherings, private parties and more at Damview Resort.",
+  title: "Events & Celebrations in Chitungwiza - Hire a Venue at Damview",
+  description:
+    "Host your birthday, wedding, graduation or corporate event at Damview Resort, Chitungwiza. Gazebos, DJ, dance floor and scenic dam views. Request a free quotation.",
+  openGraph: {
+    title: `Events & Celebrations in Chitungwiza - Hire a Venue at Damview | ${SITE_NAME}`,
+    description:
+      "Host your birthday, wedding, graduation or corporate event at Damview Resort, Chitungwiza. Gazebos, DJ, dance floor and scenic dam views. Request a free quotation.",
+    url: "/events",
+  },
+  alternates: { canonical: `${SITE_URL}/events` },
 };
 
 const SHOWCASE = [
@@ -28,8 +36,21 @@ const SHOWCASE = [
 ];
 
 export default function EventsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    "@id": `${SITE_URL}/events#venue`,
+    name: "Damview Resort Event Venue",
+    description: "Host birthdays, weddings, graduations, corporate events and private functions at Damview Resort in Chitungwiza. Gazebos, DJ, dance floor and scenic dam views.",
+    url: `${SITE_URL}/events`,
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
         eyebrow="Events & Celebrations"
         title="Damview isn't just a place to visit. It's a place to celebrate."

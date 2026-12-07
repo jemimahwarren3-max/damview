@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -9,11 +9,19 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { AccommodationEnquiryForm } from "@/components/booking/AccommodationEnquiryForm";
 import { PaymentNote } from "@/components/shared/PaymentNote";
 import { getRoomBlocks, ROOM_IMAGE } from "@/lib/data/rooms";
-import { SITE_NAME, LODGE_HOURLY_RATE } from "@/lib/constants";
+import { SITE_NAME, LODGE_HOURLY_RATE, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Accommodation & Lodges, ${SITE_NAME}`,
-  description: "Comfortable accommodation at Damview Resort, Chitungwiza.",
+  title: "Accommodation & Lodges in Chitungwiza - Book a Stay",
+  description:
+    "Book a lodge at Damview Resort, Chitungwiza from $25 per 12-hour stay or $5/hr. Comfortable dam-side lodges in Chikwanha, Zimbabwe. Enquire today.",
+  openGraph: {
+    title: `Accommodation & Lodges in Chitungwiza - Book a Stay | ${SITE_NAME}`,
+    description:
+      "Book a lodge at Damview Resort, Chitungwiza from $25 per 12-hour stay or $5/hr. Comfortable dam-side lodges in Chikwanha, Zimbabwe. Enquire today.",
+    url: "/accommodation",
+  },
+  alternates: { canonical: `${SITE_URL}/accommodation` },
 };
 
 const REAL_ROOM_PHOTOS = [
@@ -26,9 +34,25 @@ const REAL_ROOM_PHOTOS = [
 export default async function AccommodationPage() {
   const roomBlocks = await getRoomBlocks();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": `${SITE_URL}/accommodation#service`,
+    name: "Damview Resort Accommodation & Lodges",
+    description: "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5 per hour. Comfortable accommodation at Damview Resort in Chikwanha, Zimbabwe.",
+    url: `${SITE_URL}/accommodation`,
+    priceRange: "$",
+    currenciesAccepted: "USD",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
+
   return (
     <>
-      <PageHero
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+<PageHero
         eyebrow="Accommodation & Lodges"
         title="Find Your Stay."
         subtitle="For a proper break from the everyday."

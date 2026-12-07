@@ -3,8 +3,25 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowDown, MapPin, MessageCircle, Phone, Clock, Navigation, CalendarCheck } from "lucide-react";
-import { LOCATION, CONTACT_NUMBERS, ENTRANCE_FEE, SOCIAL_LINKS } from "@/lib/constants";
+import {
+  ArrowRight,
+  ArrowDown,
+  ArrowUpRight,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Clock,
+  Navigation,
+  CalendarCheck,
+} from "lucide-react";
+import {
+  LOCATION,
+  CONTACT_NUMBERS,
+  ENTRANCE_FEE,
+  SOCIAL_LINKS,
+  EVENT_CATEGORIES,
+  LODGE_HOURLY_RATE,
+} from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 function FacebookIcon({ size = 17 }: { size?: number }) {
@@ -15,55 +32,66 @@ function FacebookIcon({ size = 17 }: { size?: number }) {
   );
 }
 
-// Scroll experiences — left text, right image cycling
-const SCROLL_SCENES = [
+const EXPERIENCES = [
   {
-    label: "On the Water",
-    heading: "Paddle boats,\nboat cruises,\ngolden hour.",
-    sub: "From $5 per person. The whole dam is yours.",
-    img: "/images/activities/real/boats.jpg",
-    href: "/damside",
-    cta: "See the Damside",
-  },
-  {
-    label: "The Pool",
-    heading: "Cold drink.\nWarm sun.\nNo rush.",
-    sub: "The pool looks right out over the dam.",
-    img: "/images/resort/pool-damside.jpg",
-    href: "/activities",
-    cta: "Explore Activities",
-  },
-  {
-    label: "The View",
-    heading: "Still water.\nOpen sky.\nQuite a sight.",
-    sub: "Chitungwiza's best-kept secret is right here.",
-    img: "/images/resort/damview-water-1.jpg",
+    no: "01",
+    title: "Relax",
+    copy: "Swimming, peaceful outdoor spaces, comfortable lodges and time away from everyday routines.",
+    img: "/images/resort/damview-pool.jpg",
     href: "/accommodation",
-    cta: "Book a Stay",
+    span: "lg:col-span-7 lg:row-span-2",
+    h: "h-[26rem] lg:h-full",
   },
   {
-    label: "Eat & Drink",
-    heading: "Dam Food Bar.\nFull bar.\nAll day.",
-    sub: "Burgers, braai, Castle Lite, wine specials.",
-    img: "/images/resort/damview-water-3.jpg",
-    href: "/restaurant",
-    cta: "View Menu",
+    no: "02",
+    title: "Explore",
+    copy: "Boat cruises, pedal boats, quad bikes and outdoor activities on and off the water.",
+    img: "/images/activities/real/boats.jpg",
+    href: "/activities",
+    span: "lg:col-span-5",
+    h: "h-72 lg:h-80",
   },
+  {
+    no: "03",
+    title: "Celebrate",
+    copy: "Good food, drinks, entertainment and memorable occasions with friends and family.",
+    img: "/images/resort/damview-water-2.jpg",
+    href: "/events",
+    span: "lg:col-span-5",
+    h: "h-72 lg:h-80",
+  },
+] as const;
+
+const ROOM_SHOTS = [
+  "/images/accommodation/real/room-3.jpg",
+  "/images/accommodation/real/room-1.jpg",
+  "/images/accommodation/real/room-4.jpg",
 ];
 
-const ROOMS = [
-  { id: "a", name: "Garden Rooms", block: "A Block", price: 25, img: "/images/accommodation/real/room-1.jpg", pos: "center 25%" },
-  { id: "b", name: "Poolside Rooms", block: "B Block", price: 30, img: "/images/accommodation/real/room-4.jpg", pos: "center 20%" },
-  { id: "f", name: "Premier Rooms", block: "F Block", price: 35, img: "/images/accommodation/real/room-3.jpg", pos: "center 30%" },
-  { id: "r", name: "Riverside Rooms", block: "R Block", price: 25, img: "/images/accommodation/real/room-2.jpg", pos: "center 25%" },
+const DINING_SHOTS = [
+  "/images/restaurant/real/exterior.jpg",
+  "/images/restaurant/real/interior.jpg",
+];
+
+const ACTIVITY_SHOTS = [
+  { img: "/images/activities/real/boats.jpg", label: "Boat cruises" },
+  { img: "/images/activities/real/soccer-field.jpg", label: "Football pitch" },
+  { img: "/images/activities/real/pool-tables.jpg", label: "Pool tables" },
+];
+
+const GALLERY_ITEMS = [
+  { caption: "Our rooms", image: "/images/accommodation/real/room-1.jpg" },
+  { caption: "The pool", image: "/images/resort/damview-pool.jpg" },
+  { caption: "On the water", image: "/images/resort/damview-water-1.jpg" },
+  { caption: "Pool tables", image: "/images/activities/real/pool-tables.jpg" },
+  { caption: "Our rooms", image: "/images/accommodation/real/room-2.jpg" },
+  { caption: "Sunset on the dam", image: "/images/resort/damview-water-2.jpg" },
+  { caption: "Our rooms", image: "/images/accommodation/real/room-4.jpg" },
+  { caption: "Dam Food Bar", image: "/images/restaurant/real/interior.jpg" },
 ];
 
 export default function HomepageClient() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const scrollSectionRef = useRef<HTMLElement>(null);
-  const rightImgsRef = useRef<HTMLDivElement[]>([]);
-  const leftTextsRef = useRef<HTMLDivElement[]>([]);
-  const dotsRef = useRef<HTMLButtonElement[]>([]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -97,74 +125,43 @@ export default function HomepageClient() {
         });
       }
 
-      // Fade-up reveals
+      // Simple fade-up reveals
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.fromTo(el, { opacity: 0, y: 32 }, {
-          opacity: 1, y: 0, duration: 1, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
-        });
-      });
-
-      // ── Scroll-driven split section (desktop only) ──────────────────────
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
-        const imgs = rightImgsRef.current;
-        const texts = leftTextsRef.current;
-        const dots = dotsRef.current;
-        const n = SCROLL_SCENES.length;
-
-        // Initial state
-        gsap.set(imgs.slice(1), { opacity: 0 });
-        gsap.set(texts.slice(1), { opacity: 0, y: 24 });
-
-        const tl = gsap.timeline({ paused: true });
-        for (let i = 0; i < n - 1; i++) {
-          tl.to(imgs[i], { opacity: 0, duration: 0.6, ease: "power2.inOut" }, i * 1.2)
-            .fromTo(imgs[i + 1], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, i * 1.2)
-            .to(texts[i], { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, i * 1.2)
-            .fromTo(texts[i + 1], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, i * 1.2 + 0.3);
-        }
-
-        ScrollTrigger.create({
-          trigger: scrollSectionRef.current,
-          start: "top top",
-          end: `+=${(n - 1) * window.innerHeight * 1.4}`,
-          scrub: 0.5,
-          pin: true,
-          anticipatePin: 1,
-          animation: tl,
-          onUpdate: (self) => {
-            const idx = Math.min(Math.round(self.progress * (n - 1)), n - 1);
-            dots.forEach((d, i) => {
-              d.style.opacity = i === idx ? "1" : "0.3";
-              d.style.width = i === idx ? "2rem" : "0.375rem";
-            });
-          },
-        });
-
-        return () => {};
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 32 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
       });
 
       return () => {
         lenis.destroy();
         ScrollTrigger.getAll().forEach((t) => t.kill());
-        mm.revert();
       };
     });
   }, []);
 
   return (
     <>
-      {/* ══ HERO — BLOOM-style "DAMVIEW" clipped through image ═════════════ */}
-      <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-[#1a0e05]">
-        {/* Background photo */}
+      {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
+      <section className="relative h-[calc(100svh-5rem)] min-h-[560px] overflow-hidden bg-green-900">
         <div
           ref={heroRef}
           className="absolute inset-0 scale-110"
           style={{ willChange: "transform" }}
         >
           <Image
-            src="/images/resort/damview-dam-panorama.jpg"
+            src="/images/resort/damview-sunset.jpg"
             alt="Golden sunset over the Damview dam, Chitungwiza"
             fill
             priority
@@ -173,191 +170,104 @@ export default function HomepageClient() {
           />
         </div>
 
-        {/* Dark gradient — heavier at top/bottom, open in middle so the water shows */}
+        {/* gradient — open in the middle so photo shows, darker top+bottom */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(10,8,5,0.60) 0%, rgba(10,8,5,0.08) 40%, rgba(10,8,5,0.08) 60%, rgba(10,8,5,0.72) 100%)",
+              "linear-gradient(to bottom, rgba(10,20,10,0.55) 0%, rgba(10,20,10,0.05) 40%, rgba(10,20,10,0.05) 60%, rgba(10,20,10,0.65) 100%)",
           }}
         />
 
-        {/* Huge "Damview" — one word, white */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center select-none pointer-events-none">
+        {/* Centered title */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+          <p className="mb-6 text-[0.65rem] font-semibold uppercase tracking-[0.38em] text-white/70">
+            Chitungwiza · Zimbabwe · Resort &amp; Dam
+          </p>
           <h1
-            className="text-white text-center"
+            className="font-serif font-light text-white"
             style={{
-              fontSize: "clamp(5rem, 18vw, 16rem)",
-              fontFamily: "var(--font-serif, Georgia, serif)",
-              fontWeight: "300",
-              lineHeight: "1",
+              fontSize: "clamp(5rem, 18vw, 15rem)",
+              lineHeight: 1,
               letterSpacing: "-0.02em",
-              textShadow: "0 2px 40px rgba(0,0,0,0.25)",
+              textShadow: "0 4px 60px rgba(0,0,0,0.3)",
             }}
           >
             Damview
           </h1>
-        </div>
-
-        {/* Top label */}
-        <div className="absolute top-0 left-0 right-0 flex justify-center pt-10">
-          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.38em] text-white/70">
-            Chitungwiza · Zimbabwe · Resort &amp; Dam
+          <p className="mt-6 max-w-3xl text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-xs sm:tracking-[0.28em]">
+            GOOD TIMES. GREAT VIEWS. UNFORGETTABLE MOMENTS.
           </p>
         </div>
 
-        {/* Bottom CTAs + scroll arrow */}
-        <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center gap-5 pb-10">
-          <div className="flex gap-3">
+        {/* Bottom CTAs */}
+        <div className="absolute bottom-10 left-0 right-0 flex flex-col items-center gap-4">
+          <div className="flex w-full max-w-xs flex-col gap-3 px-6 sm:w-auto sm:max-w-none sm:flex-row sm:px-0">
             <Link
               href="/accommodation"
-              className="pointer-events-auto rounded-full bg-white/90 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1a0e05] backdrop-blur-sm transition-all hover:bg-white"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-cream-50 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-green-900 backdrop-blur-sm transition-all hover:bg-white"
             >
               Book a Stay
             </Link>
             <Link
-              href="/damside"
-              className="pointer-events-auto rounded-full border border-white/50 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/10"
+              href="/about"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/50 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/10"
             >
-              Explore
+              Explore Damview
             </Link>
           </div>
-          <div className="pointer-events-auto flex flex-col items-center gap-1 opacity-60">
+          <div className="flex flex-col items-center gap-1 opacity-60">
             <span className="text-[0.55rem] uppercase tracking-[0.3em] text-white">Scroll</span>
             <ArrowDown size={14} className="animate-bounce text-white" />
           </div>
         </div>
       </section>
 
-      {/* ══ SCROLL-DRIVEN SPLIT — left text, right image cycling ════════════ */}
-      <section
-        ref={scrollSectionRef}
-        className="relative h-[100svh] min-h-[600px] overflow-hidden bg-[#0f1f14]"
-        aria-label="Damview experiences"
-      >
-        {/* Right: stacked images */}
-        <div className="absolute inset-0 md:left-[45%]">
-          {SCROLL_SCENES.map((scene, i) => (
-            <div
-              key={scene.label}
-              ref={(el) => { if (el) rightImgsRef.current[i] = el; }}
-              className="absolute inset-0"
-              style={{ willChange: "opacity" }}
-            >
-              <Image
-                src={scene.img}
-                alt={scene.heading.replace(/\n/g, " ")}
-                fill
-                className="object-cover object-center"
-                sizes="(min-width: 768px) 55vw, 100vw"
-                priority={i === 0}
-              />
-              {/* Left edge fade to blend with text panel */}
-              <div
-                className="absolute inset-0 hidden md:block"
-                style={{
-                  background:
-                    "linear-gradient(to right, rgba(15,31,20,1) 0%, rgba(15,31,20,0.4) 25%, rgba(15,31,20,0) 55%)",
-                }}
-              />
-              {/* Mobile overlay */}
-              <div
-                className="absolute inset-0 md:hidden"
-                style={{ background: "rgba(15,31,20,0.65)" }}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Left: stacked text panels */}
-        <div className="absolute inset-0 flex items-center md:w-[55%]">
-          <div className="relative w-full px-8 lg:px-16">
-            {SCROLL_SCENES.map((scene, i) => (
-              <div
-                key={scene.label}
-                ref={(el) => { if (el) leftTextsRef.current[i] = el; }}
-                className="absolute inset-x-0 px-8 lg:px-16"
-                style={{ willChange: "opacity, transform" }}
-              >
-                <p className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[#c8923a]">
-                  {scene.label}
-                </p>
-                <h2
-                  className="font-serif font-light text-white"
-                  style={{ fontSize: "clamp(2rem, 4.5vw, 3.4rem)", lineHeight: 1.08 }}
-                >
-                  {scene.heading.split("\n").map((line, j) => (
-                    <span key={j}>
-                      {line}
-                      {j < scene.heading.split("\n").length - 1 && <br />}
-                    </span>
-                  ))}
-                </h2>
-                <p className="mt-5 text-sm leading-[1.75] text-white/60 max-w-xs">
-                  {scene.sub}
-                </p>
-                <Link
-                  href={scene.href}
-                  className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all hover:border-white hover:bg-white/10"
-                >
-                  {scene.cta} <ArrowRight size={12} />
-                </Link>
-              </div>
-            ))}
+      {/* ══ INTRO ══════════════════════════════════════════════════════════════ */}
+      <section id="about" className="bg-cream-50 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-px w-10 bg-sunset-500" />
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-green-700">
+              Welcome to Damview
+            </span>
           </div>
-        </div>
 
-        {/* Progress dots */}
-        <div className="absolute bottom-10 left-8 z-20 flex items-center gap-2 lg:left-16">
-          {SCROLL_SCENES.map((_, i) => (
-            <button
-              key={i}
-              ref={(el) => { if (el) dotsRef.current[i] = el; }}
-              aria-label={`Scene ${i + 1}`}
-              className="h-1 rounded-full bg-white transition-all duration-500"
-              style={{ width: i === 0 ? "2rem" : "0.375rem", opacity: i === 0 ? 1 : 0.3 }}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ══ INTRO ════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#f4ebdd] py-24 lg:py-36">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p data-reveal className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#c8923a]">
-                Where Chitungwiza meets the water
-              </p>
-              <h2 data-reveal className="font-serif text-[2.4rem] font-light leading-[1.1] text-[#173d2b] text-balance lg:text-[3rem]">
-                More than a resort.
-                <br />A living dam.
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.12] text-green-900 text-balance sm:text-4xl lg:text-[2.9rem]">
+                Your place to unwind, connect and enjoy.
               </h2>
-              <p data-reveal className="mt-7 text-base leading-[1.85] text-[#292b23]/70">
-                Damview is built around water — a full dam with boat rides, a pool that
-                overlooks it, four styles of lodge, a restaurant, a gym, football, pool
-                tables, and an open bar. Everything on one site, right off Seke Road.
+              <p data-reveal className="mt-7 text-[1.02rem] leading-[1.75] text-charcoal/75">
+                Whether you&apos;re visiting for a relaxing afternoon, spending time with family,
+                enjoying an outing with friends or planning a special occasion, Damview brings
+                together the experiences that make time well spent.
               </p>
-              <div data-reveal className="mt-10 flex gap-10">
-                {[["$2", "Entry from"], ["4", "Lodge blocks"], ["24/7", "Always open"]].map(([n, l]) => (
-                  <div key={l} className="border-t-2 border-[#173d2b]/15 pt-4">
-                    <div className="font-serif text-2xl font-medium text-[#173d2b]">{n}</div>
-                    <div className="mt-1 text-[0.68rem] uppercase tracking-wide text-[#292b23]/50">{l}</div>
+              <div data-reveal className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                {[
+                  ["24/7", "Open every day"],
+                  ["6+", "Outdoor activities"],
+                  ["4", "Accommodation blocks"],
+                ].map(([n, l]) => (
+                  <div key={l}>
+                    <div className="font-serif text-3xl font-medium text-green-800">{n}</div>
+                    <div className="mt-1 text-xs uppercase tracking-wide text-charcoal/55">{l}</div>
                   </div>
                 ))}
               </div>
             </div>
-            <div data-reveal className="relative h-[28rem] overflow-hidden rounded-sm lg:h-[36rem]">
-              <Image
-                src="/images/resort/pool-damside.jpg"
-                alt="Damview pool pavilion with cocktail and thatched bar"
-                fill
-                className="object-cover object-center transition-transform duration-[1.5s] hover:scale-105"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-              <div className="absolute bottom-5 left-5 rounded-sm bg-[#173d2b]/85 px-4 py-2.5 backdrop-blur-sm">
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#c8923a]">
-                  Pool &amp; Pavilion Bar
+
+            <div className="lg:col-span-7">
+              <div data-reveal className="relative h-80 overflow-hidden rounded-sm lg:h-[34rem]">
+                <Image
+                  src="/images/resort/pool-damside.jpg"
+                  alt="The pool and pavilion at Damview Resort"
+                  fill
+                  className="object-cover transition-transform duration-[1.2s] hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-green-900/70 via-transparent to-transparent" />
+                <p className="absolute bottom-6 left-6 right-6 font-serif text-xl font-light text-cream-50 sm:text-2xl">
+                  &quot;Good times, great views, right here in Chitungwiza.&quot;
                 </p>
               </div>
             </div>
@@ -365,44 +275,43 @@ export default function HomepageClient() {
         </div>
       </section>
 
-      {/* ══ ROOMS ════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#f9f7f1] py-24 lg:py-36">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12">
-          <div className="mb-14 flex items-end justify-between gap-6">
-            <div>
-              <p data-reveal className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#c8923a]">
-                Accommodation
-              </p>
-              <h2 data-reveal className="font-serif text-3xl font-light text-[#173d2b] lg:text-[2.6rem]">
-                Four ways to stay.
-              </h2>
+      {/* ══ EXPERIENCE BENTO GRID ══════════════════════════════════════════════ */}
+      <section className="bg-green-900 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="mb-14">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-10 bg-sunset-500" />
+              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100/70">
+                The Damview Experience
+              </span>
             </div>
-            <Link data-reveal href="/accommodation" className="hidden items-center gap-2 text-sm font-semibold text-[#527c48] hover:text-[#173d2b] lg:flex">
-              View all <ArrowRight size={14} />
-            </Link>
+            <h2 data-reveal className="max-w-2xl font-serif text-3xl font-light leading-[1.12] text-cream-50 text-balance sm:text-4xl lg:text-[2.9rem]">
+              There&apos;s more to enjoy at Damview.
+            </h2>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {ROOMS.map((room) => (
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-2">
+            {EXPERIENCES.map((exp) => (
               <Link
-                key={room.id}
-                href={`/accommodation/${room.id}`}
+                key={exp.no}
+                href={exp.href}
                 data-reveal
-                className="group relative overflow-hidden rounded-sm bg-[#173d2b]"
-                style={{ aspectRatio: "4/3" }}
+                className={`group relative overflow-hidden rounded-sm bg-green-800 ${exp.span} ${exp.h}`}
               >
                 <Image
-                  src={room.img}
-                  alt={room.name}
+                  src={exp.img}
+                  alt={exp.title}
                   fill
-                  className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
-                  style={{ objectPosition: room.pos }}
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-110"
                 />
-                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(23,61,43,0.88) 0%, rgba(23,61,43,0.0) 55%)" }} />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#c8923a]">{room.block}</p>
-                  <h3 className="mt-1 font-serif text-xl font-light text-white">{room.name}</h3>
-                  <p className="mt-2 text-sm text-white/60">From ${room.price}<span className="ml-1 text-xs">/ 12-hr stay</span></p>
+                <div className="absolute inset-0 bg-gradient-to-t from-green-900/90 via-green-900/30 to-transparent" />
+                <div className="relative flex h-full flex-col justify-end p-7 lg:p-8">
+                  <span className="mb-2 font-serif text-sm font-light tracking-widest text-cream-100/70">{exp.no}</span>
+                  <h3 className="font-serif text-2xl font-medium text-cream-50 lg:text-3xl">{exp.title}</h3>
+                  <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-cream-100/80">{exp.copy}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sunset-500 opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100">
+                    Discover <ArrowUpRight size={14} />
+                  </span>
                 </div>
               </Link>
             ))}
@@ -410,91 +319,324 @@ export default function HomepageClient() {
         </div>
       </section>
 
-      {/* ══ DINING ═══════════════════════════════════════════════════════════ */}
-      <section className="bg-[#f4ebdd] py-24 lg:py-36">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
-            <div data-reveal className="relative h-[32rem]">
-              <div className="absolute right-0 top-0 h-[85%] w-[80%] overflow-hidden rounded-sm">
-                <Image src="/images/restaurant/real/exterior.jpg" alt="Dam Food Bar exterior" fill className="object-cover" sizes="40vw" />
+      {/* ══ ACCOMMODATION ══════════════════════════════════════════════════════ */}
+      <section id="accommodation" className="bg-cream-100 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-10 bg-sunset-500" />
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-green-700">
+                  Accommodation
+                </span>
               </div>
-              <div className="absolute bottom-0 left-0 h-[55%] w-[65%] overflow-hidden rounded-sm border-4 border-[#f4ebdd]">
-                <Image src="/images/restaurant/real/interior.jpg" alt="Dam Food Bar interior" fill className="object-cover" sizes="30vw" />
+              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.12] text-green-900 text-balance sm:text-4xl lg:text-[2.9rem]">
+                Find Your Stay.
+              </h2>
+              <p data-reveal className="mt-6 text-[1.02rem] leading-[1.75] text-charcoal/75">
+                From $25 for 12 hours or ${LODGE_HOURLY_RATE} an hour, across our Garden Rooms
+                (A Block), Poolside Rooms (B Block), Premier Rooms (F Block) and Riverside Rooms
+                (R Block). A welcoming place to unwind, whether it&apos;s a short break or an overnight visit.
+              </p>
+              <Link
+                href="/accommodation"
+                data-reveal
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-green-800 transition-colors hover:text-green-600"
+              >
+                <span className="underline underline-offset-4">Explore Accommodation</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-2 gap-4">
+                <div data-reveal className="col-span-2 overflow-hidden rounded-sm">
+                  <Image
+                    src={ROOM_SHOTS[0]}
+                    alt="A Damview lodge room"
+                    width={1280}
+                    height={500}
+                    className="h-64 w-full object-cover object-[center_30%] transition-transform duration-[1.2s] hover:scale-105 sm:h-72"
+                  />
+                </div>
+                <div data-reveal className="overflow-hidden rounded-sm">
+                  <Image
+                    src={ROOM_SHOTS[1]}
+                    alt="A Damview lodge room"
+                    width={640}
+                    height={400}
+                    className="h-52 w-full object-cover object-[center_25%] transition-transform duration-[1.2s] hover:scale-105"
+                  />
+                </div>
+                <div data-reveal className="overflow-hidden rounded-sm">
+                  <Image
+                    src={ROOM_SHOTS[2]}
+                    alt="A Damview lodge room"
+                    width={640}
+                    height={400}
+                    className="h-52 w-full object-cover object-[center_20%] transition-transform duration-[1.2s] hover:scale-105"
+                  />
+                </div>
               </div>
             </div>
-            <div>
-              <p data-reveal className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#c8923a]">Dam Food Bar</p>
-              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.1] text-[#173d2b] lg:text-[2.6rem]">
-                Eat well.<br />Drink well.<br />Stay a while.
+          </div>
+        </div>
+      </section>
+
+      {/* ══ DINING ═════════════════════════════════════════════════════════════ */}
+      <section id="dining" className="bg-cream-50 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="order-2 lg:order-1 lg:col-span-7">
+              <div className="grid grid-cols-2 gap-4">
+                {DINING_SHOTS.map((src) => (
+                  <div key={src} data-reveal className="overflow-hidden rounded-sm">
+                    <Image
+                      src={src}
+                      alt="Dam Food Bar"
+                      width={700}
+                      height={560}
+                      className="h-64 w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-10 bg-sunset-500" />
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-green-700">
+                  Bar &amp; Restaurant
+                </span>
+              </div>
+              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.12] text-green-900 text-balance sm:text-4xl lg:text-[2.9rem]">
+                Dam Food Bar.
               </h2>
-              <p data-reveal className="mt-7 text-base leading-[1.85] text-[#292b23]/70">
-                Full bar, wine specials, burgers, braai, Sadza and a menu that keeps up with a long day on the water.
+              <p data-reveal className="mt-6 text-[1.02rem] leading-[1.75] text-charcoal/75">
+                Fully stocked bars, wine specials and a braai that doesn&apos;t stop. Try the Rib Burger,
+                1/4 Chicken &amp; Chips, Sadza &amp; Chicken, and more.
               </p>
-              <Link data-reveal href="/restaurant" className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#173d2b] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#527c48]">
-                View menu <ArrowRight size={14} />
+              <Link
+                href="/restaurant"
+                data-reveal
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-green-800 transition-colors hover:text-green-600"
+              >
+                <span className="underline underline-offset-4">See Menu</span>
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ GALLERY ══════════════════════════════════════════════════════════ */}
-      <section className="bg-[#f4ebdd] py-24 lg:py-36">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12">
+      {/* ══ GYM ════════════════════════════════════════════════════════════════ */}
+      <section id="gym" className="bg-cream-100 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-10 bg-sunset-500" />
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-green-700">
+                  Damview&apos;s Fitness Club
+                </span>
+              </div>
+              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.12] text-green-900 text-balance sm:text-4xl lg:text-[2.9rem]">
+                More than a gym. It&apos;s a lifestyle.
+              </h2>
+              <p data-reveal className="mt-6 text-[1.02rem] leading-[1.75] text-charcoal/75">
+                Standard membership from $30/month, with Premium add-ons for pool access and
+                guest entry. Open 24 hours a day.
+              </p>
+              <Link
+                href="/gym"
+                data-reveal
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-green-800 transition-colors hover:text-green-600"
+              >
+                <span className="underline underline-offset-4">See Gym Memberships</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div data-reveal className="lg:col-span-7">
+              <div className="relative h-72 overflow-hidden rounded-sm sm:h-96">
+                <Image
+                  src="/images/gym/real/gym-1.jpg"
+                  alt="Damview Fitness Club"
+                  fill
+                  className="object-cover transition-transform duration-[1.2s] hover:scale-105"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ ACTIVITIES ══════════════════════════════════════════════════════════ */}
+      <section id="activities" className="bg-green-900 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="mb-14 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px w-10 bg-sunset-500" />
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100/70">
+                  Recreational Activities
+                </span>
+              </div>
+              <h2 data-reveal className="max-w-2xl font-serif text-3xl font-light leading-[1.12] text-cream-50 text-balance sm:text-4xl lg:text-[2.9rem]">
+                Find your fun.
+              </h2>
+            </div>
+            <Link
+              href="/activities"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-sunset-500 hover:text-sunset-400"
+            >
+              <span className="underline underline-offset-4">See all activities</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {ACTIVITY_SHOTS.map((activity) => (
+              <div
+                key={activity.label}
+                data-reveal
+                className="group relative h-72 overflow-hidden rounded-sm lg:h-96"
+              >
+                <Image
+                  src={activity.img}
+                  alt={activity.label}
+                  fill
+                  className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-green-900/80 via-green-900/10 to-transparent" />
+                <span className="absolute bottom-5 left-5 font-serif text-xl text-cream-50">
+                  {activity.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ EVENTS ══════════════════════════════════════════════════════════════ */}
+      <section id="events" className="relative py-24 lg:py-36">
+        <Image
+          src="/images/resort/damview-water-3.jpg"
+          alt="Sunset at the Damview dam"
+          fill
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-green-900/80" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="flex flex-col items-center gap-5 text-center">
+            <div className="mb-1 flex items-center gap-3">
+              <span className="h-px w-10 bg-sunset-500" />
+              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100/70">
+                Events &amp; Celebrations
+              </span>
+              <span className="h-px w-10 bg-sunset-500" />
+            </div>
+            <h2 data-reveal className="font-serif text-3xl font-light text-cream-50 text-balance sm:text-4xl lg:text-[2.9rem]">
+              Damview isn&apos;t just a place to visit.
+              <br />It&apos;s a place to celebrate.
+            </h2>
+            <p data-reveal className="max-w-lg text-sm leading-relaxed text-cream-100/80">
+              Our pool, gazebos, bars and open grounds set the scene for your celebration.
+              Weddings, birthdays, graduations, corporate events and private parties. Make your
+              celebration your own at Damview.
+            </p>
+            <div data-reveal className="flex flex-wrap justify-center gap-2">
+              {EVENT_CATEGORIES.map((category) => (
+                <span
+                  key={category}
+                  className="rounded-full border border-cream-50/35 px-4 py-1.5 text-sm text-cream-50"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+            <Link
+              href="/events"
+              data-reveal
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-cream-50 px-7 py-3.5 text-sm font-semibold text-green-900 transition-all duration-300 hover:bg-white hover:shadow-xl"
+            >
+              Plan Your Event <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ GALLERY ══════════════════════════════════════════════════════════════ */}
+      <section className="bg-cream-50 py-24 lg:py-36">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-14 text-center">
             <div data-reveal className="mx-auto mb-5 flex w-fit items-center gap-3">
-              <span className="h-px w-10 bg-[#c8923a]" />
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#173d2b]">Gallery</span>
-              <span className="h-px w-10 bg-[#c8923a]" />
+              <span className="h-px w-10 bg-sunset-500" />
+              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-green-700">Gallery</span>
+              <span className="h-px w-10 bg-sunset-500" />
             </div>
-            <h2 data-reveal className="font-serif text-3xl font-light text-[#173d2b] lg:text-[2.6rem]">
+            <h2 data-reveal className="font-serif text-3xl font-light leading-[1.12] text-green-900 text-balance sm:text-4xl lg:text-[2.9rem]">
               A glimpse of Damview.
             </h2>
           </div>
+
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              { caption: "Our rooms", image: "/images/accommodation/real/room-1.jpg" },
-              { caption: "The pool", image: "/images/resort/damview-pool.jpg" },
-              { caption: "On the water", image: "/images/resort/damview-water-1.jpg" },
-              { caption: "Pool tables", image: "/images/activities/real/pool-tables.jpg" },
-              { caption: "Our rooms", image: "/images/accommodation/real/room-2.jpg" },
-              { caption: "Sunset on the dam", image: "/images/resort/damview-water-2.jpg" },
-              { caption: "Our rooms", image: "/images/accommodation/real/room-4.jpg" },
-              { caption: "Dam Food Bar", image: "/images/restaurant/real/interior.jpg" },
-            ].map((item) => (
-              <figure key={item.image} data-reveal className="group relative aspect-square overflow-hidden rounded-sm">
-                <Image src={item.image} alt={item.caption} fill className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-110" />
-                <div className="absolute inset-0 bg-[#173d2b]/0 transition-colors duration-500 group-hover:bg-[#173d2b]/15" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-[#173d2b]/60 px-2 py-1.5 text-center text-xs font-medium text-white">
+            {GALLERY_ITEMS.map((item) => (
+              <figure
+                key={item.image}
+                data-reveal
+                className="group relative aspect-square overflow-hidden rounded-sm"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.caption}
+                  fill
+                  className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-green-900/0 transition-colors duration-500 group-hover:bg-green-900/15" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-green-900/60 px-2 py-1.5 text-center text-xs font-medium text-cream-50">
                   {item.caption}
                 </figcaption>
               </figure>
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/gallery" className="inline-flex items-center gap-2 text-sm font-semibold text-[#527c48] hover:text-[#173d2b]">
-              See the full gallery &amp; reviews <ArrowRight size={15} />
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-green-800 hover:text-green-600"
+            >
+              <span className="underline underline-offset-4">See the full gallery &amp; reviews</span>
+              <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ══ LOCATION & CONTACT ═══════════════════════════════════════════════ */}
-      <section id="contact" className="relative overflow-hidden bg-[#173d2b]">
-        <div className="absolute inset-0 opacity-20">
-          <Image src="/images/resort/damview-water-2.jpg" alt="" fill className="object-cover" aria-hidden="true" />
+      {/* ══ LOCATION & CONTACT ════════════════════════════════════════════════ */}
+      <section id="contact" className="relative overflow-hidden bg-green-900">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/resort/damview-water-2.jpg"
+            alt=""
+            fill
+            className="object-cover opacity-25"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-green-900/80 via-green-900/70 to-green-900/90" />
         </div>
-        <div className="relative mx-auto max-w-6xl px-6 py-24 lg:px-12 lg:py-36">
+
+        <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-12 lg:py-36">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <div data-reveal className="mb-5 flex items-center gap-3">
-                <span className="h-px w-10 bg-[#c8923a]" />
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#f4ebdd]/70">Visit Damview</span>
+                <span className="h-px w-10 bg-sunset-500" />
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100/70">
+                  Visit Damview
+                </span>
               </div>
-              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.1] text-white text-balance sm:text-4xl lg:text-[3.2rem]">
+              <h2 data-reveal className="font-serif text-3xl font-light leading-[1.1] text-cream-50 text-balance sm:text-4xl lg:text-[3.4rem]">
                 Your next good day<br />starts here.
               </h2>
-              <p data-reveal className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
+              <p data-reveal className="mt-6 max-w-md text-lg leading-relaxed text-cream-100/80">
                 Come through, bring your people and experience Damview.
               </p>
               <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -502,16 +644,16 @@ export default function HomepageClient() {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f4ebdd] px-7 py-3.5 text-sm font-semibold text-[#173d2b] transition-all hover:bg-white hover:shadow-xl"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cream-50 px-7 py-3.5 text-sm font-semibold text-green-900 transition-all hover:bg-white hover:shadow-xl"
                 >
                   <Navigation size={16} />
                   Get Directions
                 </a>
                 <a
-                  href={buildWhatsAppUrl(CONTACT_NUMBERS.secondary, "Hi, I'd like to make a booking at Damview Resort.")}
+                  href={buildWhatsAppUrl(CONTACT_NUMBERS.secondary, "Hi, I'd like to enquire about Damview Resort.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-[#173d2b]/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm hover:border-white/80 hover:bg-[#173d2b]/50"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-cream-50/40 bg-green-900/20 px-7 py-3.5 text-sm font-semibold text-cream-50 backdrop-blur-sm hover:border-cream-50/80 hover:bg-green-800/50"
                 >
                   <MessageCircle size={16} />
                   Make a Booking
@@ -519,41 +661,49 @@ export default function HomepageClient() {
               </div>
             </div>
 
-            <div data-reveal className="flex items-center">
-              <div className="w-full rounded-sm border border-white/15 bg-white/[0.06] p-7 backdrop-blur-md lg:p-9">
-                <div className="mb-7 flex items-start gap-4 border-b border-white/15 pb-7">
-                  <MapPin size={20} className="mt-0.5 shrink-0 text-[#c8923a]" />
+            <div data-reveal>
+              <div className="rounded-sm border border-cream-50/15 bg-cream-50/[0.06] p-7 backdrop-blur-md lg:p-9">
+                <div className="mb-7 flex items-start gap-4 border-b border-cream-50/15 pb-7">
+                  <MapPin size={20} className="mt-0.5 shrink-0 text-sunset-500" />
                   <div>
-                    <div className="text-xs uppercase tracking-[0.18em] text-white/60">Location</div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white">{LOCATION}</p>
+                    <div className="text-xs uppercase tracking-[0.18em] text-cream-100/60">Location</div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-cream-50">{LOCATION}</p>
                   </div>
                 </div>
                 <ul className="space-y-5">
                   <li className="flex items-center gap-4">
-                    <Phone size={18} className="shrink-0 text-[#c8923a]" />
-                    <a href={`tel:+${CONTACT_NUMBERS.primary}`} className="text-sm text-white transition-colors hover:text-[#c8923a]">077 444 6001</a>
+                    <Phone size={18} className="shrink-0 text-sunset-500" />
+                    <a href={`tel:+${CONTACT_NUMBERS.primary}`} className="text-sm text-cream-50 hover:text-sunset-500">
+                      077 444 6001
+                    </a>
                   </li>
                   <li className="flex items-center gap-4">
-                    <MessageCircle size={18} className="shrink-0 text-[#c8923a]" />
+                    <MessageCircle size={18} className="shrink-0 text-sunset-500" />
                     <a
                       href={buildWhatsAppUrl(CONTACT_NUMBERS.secondary, "Hi, I'd like to enquire about Damview Resort.")}
                       target="_blank" rel="noopener noreferrer"
-                      className="text-sm text-white transition-colors hover:text-[#c8923a]"
+                      className="text-sm text-cream-50 hover:text-sunset-500"
                     >
                       WhatsApp 077 444 6004
                     </a>
                   </li>
                   <li className="flex items-center gap-4">
-                    <Clock size={18} className="shrink-0 text-[#c8923a]" />
-                    <span className="text-sm text-white">Open 24 hours, every day</span>
+                    <Clock size={18} className="shrink-0 text-sunset-500" />
+                    <span className="text-sm text-cream-50">Open 24 hours, every day</span>
                   </li>
                   <li className="flex items-center gap-4">
-                    <CalendarCheck size={18} className="shrink-0 text-[#c8923a]" />
-                    <span className="text-sm text-white">Entrance ${ENTRANCE_FEE.weekday} weekdays, ${ENTRANCE_FEE.weekend} weekends</span>
+                    <CalendarCheck size={18} className="shrink-0 text-sunset-500" />
+                    <span className="text-sm text-cream-50">
+                      Entrance ${ENTRANCE_FEE.weekday} weekdays, ${ENTRANCE_FEE.weekend} weekends &amp; holidays
+                    </span>
                   </li>
                   <li className="flex items-center gap-4">
-                    <span className="shrink-0 text-[#c8923a]"><FacebookIcon size={18} /></span>
-                    <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" className="text-sm text-white transition-colors hover:text-[#c8923a]">
+                    <span className="shrink-0 text-sunset-500"><FacebookIcon size={18} /></span>
+                    <a
+                      href={SOCIAL_LINKS.facebook}
+                      target="_blank" rel="noopener noreferrer"
+                      className="text-sm text-cream-50 hover:text-sunset-500"
+                    >
                       Follow us on Facebook
                     </a>
                   </li>
@@ -562,33 +712,16 @@ export default function HomepageClient() {
             </div>
           </div>
 
-          <div data-reveal className="mt-12 overflow-hidden rounded-sm border border-white/15">
+          <div data-reveal className="mt-12 overflow-hidden rounded-sm border border-cream-50/15">
             <iframe
               title="Damview Resort on Google Maps"
               src={`https://www.google.com/maps?q=${encodeURIComponent(LOCATION)}&output=embed`}
               width="100%"
-              height="320"
+              height="360"
               style={{ border: 0 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
-        </div>
-      </section>
-
-      {/* ══ EVENTS banner ════════════════════════════════════════════════════ */}
-      <section className="bg-[#f9f7f1] py-16">
-        <div className="mx-auto max-w-6xl px-6 lg:px-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div data-reveal>
-              <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#c8923a]">Functions &amp; Events</p>
-              <h2 className="font-serif text-2xl font-light text-[#173d2b] lg:text-3xl">
-                Weddings, birthdays, graduations &amp; braais.
-              </h2>
-            </div>
-            <Link data-reveal href="/events" className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#173d2b] px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#527c48] whitespace-nowrap">
-              Plan an event <ArrowRight size={14} />
-            </Link>
           </div>
         </div>
       </section>

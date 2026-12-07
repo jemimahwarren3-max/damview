@@ -1,15 +1,23 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { GalleryGrid } from "@/components/website/GalleryGrid";
 import { ReviewsSection } from "@/components/website/ReviewsSection";
 import { getGalleryItems } from "@/lib/data/gallery";
 import { getApprovedReviews } from "@/lib/data/reviews";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Gallery, ${SITE_NAME}`,
-  description: "Photos from across Damview Resort, accommodation, pool, restaurant, gym, waterfront, activities and events.",
+  title: "Gallery - Photos of Damview Resort Chitungwiza",
+  description:
+    "Browse real photos of Damview Resort in Chitungwiza: lodges, swimming pool, restaurant, gym, waterfront, quad bikes, boat cruises and events by the dam.",
+  openGraph: {
+    title: `Gallery - Photos of Damview Resort Chitungwiza | ${SITE_NAME}`,
+    description:
+      "Browse real photos of Damview Resort in Chitungwiza: lodges, swimming pool, restaurant, gym, waterfront, quad bikes, boat cruises and events by the dam.",
+    url: "/gallery",
+  },
+  alternates: { canonical: `${SITE_URL}/gallery` },
 };
 
 export default async function GalleryPage() {

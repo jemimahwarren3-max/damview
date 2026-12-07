@@ -1,4 +1,4 @@
-export const SITE_NAME = "Damview Resort";
+﻿export const SITE_NAME = "Damview Resort";
 
 /** Set NEXT_PUBLIC_SITE_URL in the deployment environment to the real domain. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://damviewresort.example";
@@ -45,6 +45,8 @@ export const WEBSITE_NAV = [
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+  { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
 ] as const;
 
 export const HEADER_NAV = [
@@ -62,6 +64,7 @@ export const HEADER_NAV = [
   },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
