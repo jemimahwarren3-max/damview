@@ -83,11 +83,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mb-7 flex items-center gap-4">
-          <span className="h-px flex-1 bg-sunset-500/20" />
-          <span className="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-sunset-500/60">Damview Resort</span>
-          <span className="h-px flex-1 bg-sunset-500/20" />
-        </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-charcoal/12 pt-7 text-xs text-charcoal/55 sm:flex-row">
           <p>&copy; 2026 {SITE_NAME}. All rights reserved.</p>
           <p>Chitungwiza, Zimbabwe</p>

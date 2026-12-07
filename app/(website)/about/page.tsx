@@ -63,7 +63,7 @@ export default function AboutPage() {
       {/* Story: overlapping split layout */}
       <section className="py-20 sm:py-28">
         <Container className="relative">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-arch sm:aspect-[16/9]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm sm:aspect-[16/9]">
             <Image
               src="https://images.pexels.com/photos/137569/pexels-photo-137569.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="The pool and pavilion at Damview Resort"

@@ -55,8 +55,8 @@ export default async function ActivitiesPage() {
             <div
               className={
                 index % 2 === 0
-                  ? "order-1 relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-arch"
-                  : "order-1 relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-arch lg:order-2"
+                  ? "order-1 relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-sm"
+                  : "order-1 relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-sm lg:order-2"
               }
             >
               <Image src={activity.image ?? ""} alt={activity.name} fill className="object-cover" />

@@ -71,7 +71,7 @@ export default function EventsPage() {
             {SHOWCASE.map((item, index) => (
               <div
                 key={item.caption}
-                className={`relative overflow-hidden rounded-arch ${index === 1 ? "aspect-[3/4] sm:mt-10" : "aspect-[4/5]"}`}
+                className={`relative overflow-hidden rounded-sm ${index === 1 ? "aspect-[3/4] sm:mt-10" : "aspect-[4/5]"}`}
               >
                 <Image src={item.image} alt={item.caption} fill className="object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-dv-forest/80 px-3 py-2 text-center font-serif text-dv-ivory">

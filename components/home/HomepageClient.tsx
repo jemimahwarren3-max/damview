@@ -39,6 +39,8 @@ const EXPERIENCES = [
     copy: "Swimming, peaceful outdoor spaces, comfortable lodges and time away from everyday routines.",
     img: "/images/resort/damview-pool.jpg",
     href: "/accommodation",
+    span: "lg:col-span-7 lg:row-span-2",
+    h: "h-[26rem] lg:h-full",
   },
   {
     no: "02",
@@ -46,6 +48,8 @@ const EXPERIENCES = [
     copy: "Boat cruises, pedal boats, quad bikes and outdoor activities on and off the water.",
     img: "/images/activities/real/boats.jpg",
     href: "/activities",
+    span: "lg:col-span-5",
+    h: "h-72 lg:h-80",
   },
   {
     no: "03",
@@ -53,6 +57,8 @@ const EXPERIENCES = [
     copy: "Good food, drinks, entertainment and memorable occasions with friends and family.",
     img: "/images/resort/damview-water-2.jpg",
     href: "/events",
+    span: "lg:col-span-5",
+    h: "h-72 lg:h-80",
   },
 ] as const;
 
@@ -205,7 +211,7 @@ export default function HomepageClient() {
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-sunset-500/70 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-all hover:border-sunset-500 hover:bg-sunset-500/10"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/50 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/10"
             >
               Explore Damview
             </Link>
@@ -252,7 +258,7 @@ export default function HomepageClient() {
             </div>
 
             <div className="lg:col-span-7">
-              <div data-reveal className="relative h-80 overflow-hidden rounded-arch lg:h-[34rem]">
+              <div data-reveal className="relative h-80 overflow-hidden rounded-sm lg:h-[34rem]">
                 <Image
                   src="/images/resort/pool-damside.jpg"
                   alt="The pool and pavilion at Damview Resort"
@@ -269,13 +275,13 @@ export default function HomepageClient() {
         </div>
       </section>
 
-      {/* ══ EXPERIENCES ════════════════════════════════════════════════════════ */}
+      {/* ══ EXPERIENCE BENTO GRID ══════════════════════════════════════════════ */}
       <section className="bg-green-900 py-24 lg:py-36">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-14">
             <div className="mb-5 flex items-center gap-3">
               <span className="h-px w-10 bg-sunset-500" />
-              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-cream-100/70">
+              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100/70">
                 The Damview Experience
               </span>
             </div>
@@ -284,13 +290,13 @@ export default function HomepageClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-2">
             {EXPERIENCES.map((exp) => (
               <Link
                 key={exp.no}
                 href={exp.href}
                 data-reveal
-                className="group relative h-[36rem] overflow-hidden rounded-arch bg-green-800"
+                className={`group relative overflow-hidden rounded-sm bg-green-800 ${exp.span} ${exp.h}`}
               >
                 <Image
                   src={exp.img}
@@ -298,11 +304,11 @@ export default function HomepageClient() {
                   fill
                   className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-green-900/90 via-green-900/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-green-900/90 via-green-900/30 to-transparent" />
                 <div className="relative flex h-full flex-col justify-end p-7 lg:p-8">
-                  <span className="mb-2 font-serif text-sm font-light tracking-widest text-cream-100/60">{exp.no}</span>
-                  <h3 className="font-serif text-3xl font-medium text-cream-50">{exp.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-cream-100/80">{exp.copy}</p>
+                  <span className="mb-2 font-serif text-sm font-light tracking-widest text-cream-100/70">{exp.no}</span>
+                  <h3 className="font-serif text-2xl font-medium text-cream-50 lg:text-3xl">{exp.title}</h3>
+                  <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-cream-100/80">{exp.copy}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sunset-500 opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100">
                     Discover <ArrowUpRight size={14} />
                   </span>
@@ -344,7 +350,7 @@ export default function HomepageClient() {
 
             <div className="lg:col-span-7">
               <div className="grid grid-cols-2 gap-4">
-                <div data-reveal className="col-span-2 overflow-hidden rounded-arch">
+                <div data-reveal className="col-span-2 overflow-hidden rounded-sm">
                   <Image
                     src={ROOM_SHOTS[0]}
                     alt="A Damview lodge room"
@@ -353,7 +359,7 @@ export default function HomepageClient() {
                     className="h-64 w-full object-cover object-[center_30%] transition-transform duration-[1.2s] hover:scale-105 sm:h-72"
                   />
                 </div>
-                <div data-reveal className="overflow-hidden rounded-arch">
+                <div data-reveal className="overflow-hidden rounded-sm">
                   <Image
                     src={ROOM_SHOTS[1]}
                     alt="A Damview lodge room"
@@ -362,7 +368,7 @@ export default function HomepageClient() {
                     className="h-52 w-full object-cover object-[center_25%] transition-transform duration-[1.2s] hover:scale-105"
                   />
                 </div>
-                <div data-reveal className="overflow-hidden rounded-arch">
+                <div data-reveal className="overflow-hidden rounded-sm">
                   <Image
                     src={ROOM_SHOTS[2]}
                     alt="A Damview lodge room"
@@ -384,7 +390,7 @@ export default function HomepageClient() {
             <div className="order-2 lg:order-1 lg:col-span-7">
               <div className="grid grid-cols-2 gap-4">
                 {DINING_SHOTS.map((src) => (
-                  <div key={src} data-reveal className="overflow-hidden rounded-arch">
+                  <div key={src} data-reveal className="overflow-hidden rounded-sm">
                     <Image
                       src={src}
                       alt="Dam Food Bar"
@@ -451,7 +457,7 @@ export default function HomepageClient() {
               </Link>
             </div>
             <div data-reveal className="lg:col-span-7">
-              <div className="relative h-72 overflow-hidden rounded-arch sm:h-96">
+              <div className="relative h-72 overflow-hidden rounded-sm sm:h-96">
                 <Image
                   src="/images/gym/real/gym-1.jpg"
                   alt="Damview Fitness Club"
@@ -493,7 +499,7 @@ export default function HomepageClient() {
               <div
                 key={activity.label}
                 data-reveal
-                className="group relative h-72 overflow-hidden rounded-arch lg:h-96"
+                className="group relative h-72 overflow-hidden rounded-sm lg:h-96"
               >
                 <Image
                   src={activity.img}

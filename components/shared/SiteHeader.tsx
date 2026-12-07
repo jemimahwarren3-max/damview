@@ -119,7 +119,7 @@ export function SiteHeader() {
               aria-expanded={bookingMenuOpen}
               className={cn(
                 "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2.5 text-[0.8rem] font-semibold tracking-wide transition-all duration-300",
-                scrolled ? "bg-green-800 text-cream-50 ring-1 ring-sunset-500/30 hover:bg-green-700" : "bg-cream-50 text-green-900 hover:bg-white"
+                scrolled ? "bg-green-800 text-cream-50 hover:bg-green-700" : "bg-cream-50 text-green-900 hover:bg-white"
               )}
             >
               Make a Booking
