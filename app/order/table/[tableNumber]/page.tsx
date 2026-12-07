@@ -1,6 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import MenuOrder from "../../MenuOrder";
 
 export const instant = false;
@@ -10,7 +9,6 @@ export default async function TableOrderPage({
 }: {
   params: Promise<{ tableNumber: string }>;
 }) {
-  await connection();
   const { tableNumber } = await params;
   const num = parseInt(tableNumber, 10);
   if (isNaN(num)) notFound();
