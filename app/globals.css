@@ -21,6 +21,13 @@
   --color-dv-black: var(--dv-black);
   --color-dv-ivory: var(--dv-ivory);
   --color-dv-terracotta: var(--dv-terracotta);
+  /* Brief v1 brand tokens */
+  --color-forest: var(--forest);
+  --color-ink: var(--ink);
+  --color-moss: var(--moss);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-white-soft: var(--white-soft);
   --font-display: var(--font-serif-display);
   --color-green-900: #16291d;
   --color-green-800: #1f3d2b;
@@ -77,7 +84,7 @@
 }
 
 :root {
-  /* Damview brand palette */
+  /* Damview brand palette (legacy dv- tokens kept for admin compatibility) */
   --dv-forest: #173d2b;
   --dv-leaf: #527c48;
   --dv-gold: #e5a05b;
@@ -88,8 +95,16 @@
   --dv-ivory: #f9f7f1;
   --dv-terracotta: #c56f4c;
 
-  --background: var(--dv-ivory);
-  --foreground: var(--dv-black);
+  /* Brief v1 exact brand tokens */
+  --forest: #1f3d2b;
+  --ink: #16291d;
+  --moss: #527c48;
+  --paper: #f9f7f1;
+  --cream: #faf6ee;
+  --white-soft: #fcfbf8;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
   --card: var(--dv-ivory);
   --card-foreground: var(--dv-black);
   --popover: var(--dv-ivory);
@@ -111,7 +126,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -158,14 +173,31 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    border-radius: 0;
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
   }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+  }
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+  .bg-forest :focus-visible,
+  .bg-ink :focus-visible {
+    outline-color: var(--cream);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif-display), Georgia, serif;
   }
 }
 

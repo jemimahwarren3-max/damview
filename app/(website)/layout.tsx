@@ -10,8 +10,10 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
       <Suspense fallback={null}>
         <RevealInit />
       </Suspense>
-      <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <Suspense fallback={null}>
+        <SiteHeader />
+      </Suspense>
+      <main id="main-content" className="flex-1">{children}</main>
       <SiteFooter />
       <WhatsAppButton variant="floating" />
     </div>

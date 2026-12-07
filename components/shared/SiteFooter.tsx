@@ -1,93 +1,81 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MapPin, MessageCircle } from "lucide-react";
-import { Container } from "@/components/shared/Container";
-import { FacebookIcon } from "@/components/shared/FacebookIcon";
-import { WEBSITE_NAV, SITE_NAME, CONTACT_NUMBERS, LOCATION, SOCIAL_LINKS } from "@/lib/constants";
+import { CONTACT_NUMBERS, LOCATION, SOCIAL_LINKS } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const DIRECTIONS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Damview%2C%20Chikwanha%2C%20along%20Seke%20Road%2C%20next%20to%20Zuva%20Service%20Station%2C%20Chitungwiza";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-cream-100 pt-20 pb-10">
-      <Container>
-        <div className="grid grid-cols-1 gap-12 pb-14 lg:grid-cols-12">
+    <footer className="bg-forest text-cream">
+      <div
+        className="mx-auto max-w-[1440px] py-20 lg:py-24"
+        style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+      >
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Image src="/images/brand/logo.png" alt={`${SITE_NAME} logo`} width={160} height={53} className="h-9 w-auto" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-charcoal/70">
-              A place to unwind, connect and enjoy. Swimming, dining, outdoor activities and warm
-              Zimbabwean hospitality in Chitungwiza.
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              {[CONTACT_NUMBERS.primary, CONTACT_NUMBERS.secondary].map((number) => (
-                <a
-                  key={number}
-                  href={buildWhatsAppUrl(number, "Hi, I'd like to enquire about Damview Resort.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/15 text-charcoal/70 transition-colors hover:border-green-700 hover:bg-green-800 hover:text-cream-50"
-                >
-                  <MessageCircle size={17} />
-                </a>
-              ))}
-              <a
-                href={SOCIAL_LINKS.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/15 text-charcoal/70 transition-colors hover:border-green-700 hover:bg-green-800 hover:text-cream-50"
-              >
-                <FacebookIcon size={17} />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-green-800">Explore</h3>
-            <ul className="grid grid-cols-2 gap-y-3 gap-x-6">
-              {WEBSITE_NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-charcoal/70 transition-colors hover:text-green-800">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/guest-centre" className="text-sm text-charcoal/70 transition-colors hover:text-green-800">
-                  Guest Centre
-                </Link>
-              </li>
-            </ul>
+            <Image
+              src="/images/brand/logo-light.png"
+              alt="Damview Resort logo"
+              width={140}
+              height={47}
+              className="h-8 w-auto"
+            />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/70">{LOCATION}</p>
+            <p className="mt-1 text-sm text-cream/70">Open 24 hours, every day</p>
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-green-800">Contact</h3>
-            <ul className="space-y-4 text-sm text-charcoal/75">
-              <li className="flex items-start gap-3">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-sunset-600" />
-                <span>{LOCATION}</span>
+            <p className="mb-4 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/40">
+              Contact
+            </p>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="tel:+263774446001" className="text-cream/80 transition-colors hover:text-cream">
+                  077 444 6001
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <MessageCircle size={16} className="shrink-0 text-sunset-600" />
-                <a href={`tel:+${CONTACT_NUMBERS.primary}`} className="transition-colors hover:text-green-800">
-                  077 444 6001 / 6004
+              <li>
+                <a
+                  href={buildWhatsAppUrl(
+                    CONTACT_NUMBERS.secondary,
+                    "Hi, I'd like to enquire about Damview Resort."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/80 transition-colors hover:text-cream"
+                >
+                  077 444 6004 (WhatsApp)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/80 transition-colors hover:text-cream"
+                >
+                  Facebook
                 </a>
               </li>
             </ul>
-            <Link
-              href="/accommodation"
-              className="mt-6 inline-flex rounded-full bg-green-800 px-6 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-green-700"
+          </div>
+
+          <div className="lg:col-span-3">
+            <a
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border border-cream/25 px-6 py-3 text-sm font-medium text-cream transition-colors hover:border-cream hover:bg-cream/5"
             >
-              Make a Booking
-            </Link>
+              Get Directions
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-charcoal/12 pt-7 text-xs text-charcoal/55 sm:flex-row">
-          <p>&copy; 2026 {SITE_NAME}. All rights reserved.</p>
-          <p>Chitungwiza, Zimbabwe</p>
-        </div>
-      </Container>
+        <div className="mt-16 h-px bg-white-soft/10" />
+        <p className="mt-6 text-xs text-cream/35">&copy; 2026 Damview Resort. All rights reserved.</p>
+      </div>
     </footer>
   );
 }

@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Fraunces, Inter, Bebas_Neue, Caveat } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { SITE_NAME, SITE_URL, SOCIAL_LINKS, WEBSITE_NAV, LOCAL_BUSINESS } from "@/lib/constants";
 import ToastProvider from "@/components/ui/ToastProvider";
 import "./globals.css";
@@ -17,16 +17,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-promo",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const caveat = Caveat({
-  variable: "--font-script",
-  subsets: ["latin"],
-});
 
 const DESCRIPTION =
   "Damview Resort in Chitungwiza, Zimbabwe — 30 minutes from Harare. Lodges from $25, swimming pool, bar and restaurant, 24/7 gym, boat cruises, quad bikes and outdoor activities on the dam. Entrance from $2.";
@@ -141,7 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${bebasNeue.variable} ${caveat.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <script
