@@ -4,13 +4,10 @@ import Link from "next/link";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/shared/Container";
-import { getPostBySlug, getAllPostSlugs } from "@/lib/data/blog";
+import { getPostBySlug } from "@/lib/data/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
-export async function generateStaticParams() {
-  const slugs = await getAllPostSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
+export const instant = false;
 
 export async function generateMetadata({
   params,
