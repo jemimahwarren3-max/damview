@@ -5,9 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Props = { text: string; className?: string; as?: "h1" | "h2" | "h3" | "p" };
+type Props = {
+  text: string;
+  className?: string;
+  as?: "h1" | "h2" | "h3" | "p";
+  start?: string;
+  end?: string;
+};
 
-export function WaterLetters({ text, className, as: Tag = "h2" }: Props) {
+export function WaterLetters({ text, className, as: Tag = "h2", start = "top 80%", end = "bottom 35%" }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -20,8 +26,8 @@ export function WaterLetters({ text, className, as: Tag = "h2" }: Props) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
-          start: "top 80%",
-          end: "bottom 35%",
+          start,
+          end,
           scrub: 0.6,
         },
       });

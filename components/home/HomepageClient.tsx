@@ -157,16 +157,13 @@ export default function HomepageClient() {
           <p className="mb-6 font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-white/60">
             Chitungwiza · Zimbabwe
           </p>
-          <h1
-            className="font-serif font-light text-white"
-            style={{
-              fontSize: "clamp(5rem, 18vw, 15rem)",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Damview
-          </h1>
+          <WaterLetters
+            text="Damview"
+            as="h1"
+            start="top 55%"
+            end="top -20%"
+            className="font-serif font-light text-white leading-none tracking-[-0.02em] text-[clamp(5rem,18vw,15rem)]"
+          />
           <p className="mt-6 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-white/80">
             Good times. Great views. Unforgettable moments.
           </p>
