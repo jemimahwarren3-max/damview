@@ -1,15 +1,22 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Waves, Dumbbell, UtensilsCrossed, Tent, PartyPopper, Bike, Trophy, Camera, Music, Wine } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
-import { LOCATION, SITE_NAME, ENTRANCE_FEE } from "@/lib/constants";
+import { LOCATION, SITE_NAME, ENTRANCE_FEE, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `About, ${SITE_NAME}`,
+  title: "About Damview Resort - Dam-Side Escape in Chitungwiza",
   description:
-    "The story behind Damview Resort, a dam-side social escape in Chikwanha, Chitungwiza.",
+    "Damview Resort is Chitungwiza's dam-side social escape in Chikwanha. Pool, gym, restaurant, lodges, boat cruises and outdoor activities from $2 entrance.",
+  openGraph: {
+    title: `About Damview Resort - Dam-Side Escape in Chitungwiza | ${SITE_NAME}`,
+    description:
+      "Damview Resort is Chitungwiza's dam-side social escape in Chikwanha. Pool, gym, restaurant, lodges, boat cruises and outdoor activities from $2 entrance.",
+    url: "/about",
+  },
+  alternates: { canonical: `${SITE_URL}/about` },
 };
 
 const ON_SITE = [

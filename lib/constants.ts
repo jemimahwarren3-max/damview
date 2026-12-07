@@ -1,7 +1,27 @@
-export const SITE_NAME = "Damview Resort";
+﻿export const SITE_NAME = "Damview Resort";
 
 /** Set NEXT_PUBLIC_SITE_URL in the deployment environment to the real domain. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://damviewresort.example";
+
+/** Shared NAP (Name, Address, Phone) data used in every JSON-LD schema for local SEO consistency. */
+export const LOCAL_BUSINESS = {
+  telephone: "+263774446001",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Seke Road, Chikwanha",
+    addressLocality: "Chitungwiza",
+    addressRegion: "Harare Province",
+    addressCountry: "ZW",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: -17.9654,
+    longitude: 31.0812,
+  },
+  areaServed: ["Chitungwiza", "Harare", "Zimbabwe"],
+  openingHours: "Mo-Su 00:00-23:59",
+  hasMap: "https://www.google.com/maps/search/Damview+Resort+Chitungwiza+Zimbabwe",
+} as const;
 
 export const TAGLINE = "Good times. Great views. Unforgettable moments.";
 
@@ -45,6 +65,8 @@ export const WEBSITE_NAV = [
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+  { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
 ] as const;
 
 export const HEADER_NAV = [
@@ -62,6 +84,7 @@ export const HEADER_NAV = [
   },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

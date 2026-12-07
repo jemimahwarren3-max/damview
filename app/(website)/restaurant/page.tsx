@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
@@ -6,18 +6,46 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { StickerBadge } from "@/components/shared/StickerBadge";
 import { getMenu, RESTAURANT_IMAGE } from "@/lib/data/menu";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Bar & Restaurant, ${SITE_NAME}`,
-  description: "The Dam Food Bar menu at Damview Resort, Chitungwiza.",
+  title: "Bar & Restaurant in Chitungwiza - Dam Food Bar at Damview",
+  description:
+    "Dam Food Bar: bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai. 30 minutes from Harare on Seke Road, Chikwanha.",
+  openGraph: {
+    title: `Bar & Restaurant in Chitungwiza - Dam Food Bar | ${SITE_NAME}`,
+    description:
+      "Dam Food Bar: bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai. 30 minutes from Harare on Seke Road, Chikwanha.",
+    url: "/restaurant",
+  },
+  alternates: { canonical: `${SITE_URL}/restaurant` },
 };
 
 export default async function RestaurantPage() {
   const { categories, items } = await getMenu();
-
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["BarOrPub", "FoodEstablishment"],
+    "@id": `${SITE_URL}/restaurant#service`,
+    name: "Dam Food Bar — Bar & Restaurant in Chitungwiza",
+    description: "Bar and restaurant in Chitungwiza open every day. Fully stocked bar, wine specials, butchery and braai at Damview Resort on Seke Road, Chikwanha. 30 minutes from Harare.",
+    url: `${SITE_URL}/restaurant`,
+    servesCuisine: ["Zimbabwean", "Braai", "Bar Food"],
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
+    priceRange: "$",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
         eyebrow="Bar & Restaurant"
         title="Dam Food Bar"

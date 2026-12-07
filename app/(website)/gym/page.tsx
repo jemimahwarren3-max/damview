@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { getGymPackages, GYM_IMAGE } from "@/lib/data/gym";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 const WORKOUT_CLASSES = [
   "Zumba",
@@ -22,15 +22,43 @@ const WORKOUT_CLASSES = [
 ];
 
 export const metadata: Metadata = {
-  title: `Damview's Fitness Club, ${SITE_NAME}`,
-  description: "Damview's Fitness Club - Standard membership from $30/month, plus Premium add-ons. A $10 one-time joining fee applies for new members.",
+  title: "24-Hour Gym in Chitungwiza - Memberships From $30/month",
+  description:
+    "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
+  openGraph: {
+    title: `24-Hour Gym in Chitungwiza - Memberships From $30/month | ${SITE_NAME}`,
+    description:
+      "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
+    url: "/gym",
+  },
+  alternates: { canonical: `${SITE_URL}/gym` },
 };
 
 export default async function GymPage() {
   const gymPackages = await getGymPackages();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["SportsActivityLocation", "HealthClub"],
+    "@id": `${SITE_URL}/gym#service`,
+    name: "Damview's Fitness Club — 24-Hour Gym in Chitungwiza",
+    description: "The only 24-hour gym in Chitungwiza. Memberships from $30/month with 11 workout classes. 30 minutes from Harare, at Damview Resort on Seke Road, Chikwanha.",
+    url: `${SITE_URL}/gym`,
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
+    priceRange: "$",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
         eyebrow="Damview's Fitness Club"
         title="More than a gym. It's a lifestyle."

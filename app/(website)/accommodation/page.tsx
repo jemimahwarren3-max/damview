@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -9,11 +9,19 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { AccommodationEnquiryForm } from "@/components/booking/AccommodationEnquiryForm";
 import { PaymentNote } from "@/components/shared/PaymentNote";
 import { getRoomBlocks, ROOM_IMAGE } from "@/lib/data/rooms";
-import { SITE_NAME, LODGE_HOURLY_RATE } from "@/lib/constants";
+import { SITE_NAME, LODGE_HOURLY_RATE, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Accommodation & Lodges, ${SITE_NAME}`,
-  description: "Comfortable accommodation at Damview Resort, Chitungwiza.",
+  title: "Lodges in Chitungwiza - Book a Stay From $25 | Damview Resort",
+  description:
+    "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
+  openGraph: {
+    title: `Lodges in Chitungwiza - Book a Stay From $25 | ${SITE_NAME}`,
+    description:
+      "Book a lodge in Chitungwiza from $25 per 12-hour stay or $5/hr. Dam-side accommodation at Damview Resort, Chikwanha. 30 minutes from Harare. Enquire today.",
+    url: "/accommodation",
+  },
+  alternates: { canonical: `${SITE_URL}/accommodation` },
 };
 
 const REAL_ROOM_PHOTOS = [
@@ -26,9 +34,31 @@ const REAL_ROOM_PHOTOS = [
 export default async function AccommodationPage() {
   const roomBlocks = await getRoomBlocks();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": `${SITE_URL}/accommodation#service`,
+    name: "Damview Resort Accommodation & Lodges — Chitungwiza",
+    description: "Dam-side lodges in Chitungwiza from $25 per 12-hour stay or $5/hr. 30 minutes from Harare on Seke Road, Chikwanha. Comfortable, private lodges at Damview Resort.",
+    url: `${SITE_URL}/accommodation`,
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    areaServed: LOCAL_BUSINESS.areaServed,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
+    priceRange: "$",
+    currenciesAccepted: "USD",
+    provider: { "@id": `${SITE_URL}/#resort` },
+  };
+
   return (
     <>
-      <PageHero
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+<PageHero
         eyebrow="Accommodation & Lodges"
         title="Find Your Stay."
         subtitle="For a proper break from the everyday."
@@ -71,7 +101,7 @@ export default async function AccommodationPage() {
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {REAL_ROOM_PHOTOS.map((src) => (
               <div key={src} className="relative aspect-[3/4] overflow-hidden rounded-xl">
-                <Image src={src} alt="Inside a Damview lodge room" fill className="object-cover" />
+                <Image src={src} alt="Inside a Damview lodge room" fill className="object-cover object-[center_30%]" />
               </div>
             ))}
           </div>

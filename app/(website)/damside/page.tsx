@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
@@ -7,11 +7,19 @@ import { ExperienceCard } from "@/components/shared/ExperienceCard";
 import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getDamsideActivities } from "@/lib/data/activities";
-import { SITE_NAME } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Damside Experience, ${SITE_NAME}`,
-  description: "Waterfront relaxation, boat cruises and pedal boats at Damview Resort.",
+  title: "Boat Cruises & Waterfront Activities in Chitungwiza - Damview Resort",
+  description:
+    "Boat cruises from $5pp, pedal boats from $3pp and scenic dam views at Damview Resort, Chitungwiza. 30 minutes from Harare — the best waterfront experience near Harare.",
+  openGraph: {
+    title: `Boat Cruises & Waterfront Activities in Chitungwiza | ${SITE_NAME}`,
+    description:
+      "Boat cruises from $5pp, pedal boats from $3pp and scenic dam views at Damview Resort, Chitungwiza. 30 minutes from Harare — the best waterfront experience near Harare.",
+    url: "/damside",
+  },
+  alternates: { canonical: `${SITE_URL}/damside` },
 };
 
 export default async function DamsidePage() {
