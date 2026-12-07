@@ -28,12 +28,13 @@ export function WhatsAppButton({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={label}
         className={cn(
-          "fixed right-5 bottom-5 z-40 flex size-14 items-center justify-center rounded-full bg-dv-leaf text-dv-ivory shadow-lg transition-transform hover:scale-105",
+          "fixed right-5 bottom-5 z-40 flex size-14 items-center justify-center bg-forest text-cream transition-colors hover:bg-ink",
           className
         )}
       >
-        <MessageCircle size={26} />
+        <MessageCircle size={24} />
         <span className="sr-only">{label}</span>
       </a>
     );
@@ -45,11 +46,11 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-2 rounded-lg bg-dv-leaf px-4 py-2 text-sm font-medium text-dv-ivory transition-colors hover:bg-dv-forest",
+        "inline-flex items-center gap-2 bg-forest px-5 py-3 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-cream transition-colors hover:bg-ink",
         className
       )}
     >
-      <MessageCircle size={17} />
+      <MessageCircle size={16} />
       {label}
     </a>
   );

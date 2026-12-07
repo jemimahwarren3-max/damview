@@ -116,10 +116,10 @@ export default function AboutPage() {
         >
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+              <p data-reveal className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
                 Our Story
               </p>
-              <h2 className="mb-8 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+              <h2 data-reveal data-reveal-delay="80" className="mb-8 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
                 Chitungwiza's water, the way locals have always used it.
               </h2>
               <div className="space-y-5 font-sans text-[15px] leading-relaxed text-ink/60">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LOCATION, CONTACT_NUMBERS, SOCIAL_LINKS, SITE_URL, ENTRANCE_FEE } from "@/lib/constants";
+import { LOCATION, CONTACT_NUMBERS, SOCIAL_LINKS, SITE_URL, ENTRANCE_FEE, LOCAL_BUSINESS, SITE_NAME } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -14,7 +14,26 @@ const DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=Damview%2C%20Chikwanha%2C%20along%20Seke%20Road%2C%20next%20to%20Zuva%20Service%20Station%2C%20Chitungwiza";
 
 export default function VisitPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_URL}#local`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    telephone: LOCAL_BUSINESS.telephone,
+    address: LOCAL_BUSINESS.address,
+    geo: LOCAL_BUSINESS.geo,
+    openingHours: LOCAL_BUSINESS.openingHours,
+    hasMap: LOCAL_BUSINESS.hasMap,
+    areaServed: LOCAL_BUSINESS.areaServed,
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     <div className="bg-paper text-ink">
       <section className="pt-[120px] pb-20 lg:pt-[160px] lg:pb-32">
         <div
@@ -122,5 +141,6 @@ export default function VisitPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

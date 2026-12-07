@@ -86,10 +86,10 @@ export default async function AccommodationPage() {
           className="mx-auto max-w-[1440px]"
           style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
         >
-          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+          <p data-reveal className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
             Our Lodges
           </p>
-          <h2 className="mb-4 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+          <h2 data-reveal data-reveal-delay="80" className="mb-4 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
             Choose your block.
           </h2>
           <p className="mb-14 max-w-lg font-sans text-[15px] leading-relaxed text-ink/60">
@@ -137,12 +137,32 @@ export default async function AccommodationPage() {
           <h2 className="mb-14 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
             Inside our rooms.
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {REAL_ROOM_PHOTOS.map(({ src, alt }) => (
-              <div key={src} className="relative aspect-[3/4] overflow-hidden">
-                <Image src={src} alt={alt} fill className="object-cover object-[center_30%] transition-transform duration-[1.2s] hover:scale-105" />
-              </div>
-            ))}
+          {/* Bento: photo 1 is tall left column, photos 2-4 stack right */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {/* tall hero photo */}
+            <div className="relative col-span-1 row-span-2 overflow-hidden lg:col-span-1" style={{ minHeight: "460px" }}>
+              <Image
+                src={REAL_ROOM_PHOTOS[0].src}
+                alt={REAL_ROOM_PHOTOS[0].alt}
+                fill
+                className="object-cover object-center transition-transform duration-[1.4s] hover:scale-105"
+                sizes="(max-width:1024px) 50vw, 33vw"
+              />
+            </div>
+            {/* three smaller photos */}
+            <div className="col-span-1 grid grid-cols-1 gap-3 lg:col-span-2 lg:grid-cols-2">
+              {REAL_ROOM_PHOTOS.slice(1).map(({ src, alt }) => (
+                <div key={src} className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-cover object-[center_30%] transition-transform duration-[1.4s] hover:scale-105"
+                    sizes="(max-width:1024px) 50vw, 25vw"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
