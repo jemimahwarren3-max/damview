@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import MenuOrder from "../../MenuOrder";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 export default async function TableOrderPage({
   params,
