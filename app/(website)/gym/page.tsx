@@ -1,11 +1,9 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero } from "@/components/shared/PageHero";
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { SimpleEnquiryForm } from "@/components/booking/SimpleEnquiryForm";
 import { getGymPackages, GYM_IMAGE } from "@/lib/data/gym";
-import { SITE_NAME, SITE_URL, LOCAL_BUSINESS } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, LOCAL_BUSINESS, CONTACT_NUMBERS } from "@/lib/constants";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { GymEnquiry } from "@/components/gym/GymEnquiry";
 
 const WORKOUT_CLASSES = [
   "Zumba",
@@ -21,15 +19,21 @@ const WORKOUT_CLASSES = [
   "HIIT Marathon",
 ];
 
+const GYM_PHOTOS = [
+  "/images/gym/real/gym-1.jpg",
+  "/images/gym/real/gym-2.jpg",
+  "/images/gym/real/gym-3.jpg",
+];
+
 export const metadata: Metadata = {
-  title: "24-Hour Gym in Chitungwiza - Memberships From $30/month",
+  title: "24-Hour Gym in Chitungwiza — Memberships From $30 | Damview Fitness Club",
   description:
-    "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
+    "Damview Fitness Club: 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30 per month on Seke Road, Chikwanha.",
   openGraph: {
-    title: `24-Hour Gym in Chitungwiza - Memberships From $30/month | ${SITE_NAME}`,
+    title: `24-Hour Gym in Chitungwiza — Memberships From $30 | ${SITE_NAME}`,
     description:
-      "Damview's Fitness Club: the only 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30/month. 30 minutes from Harare on Seke Road.",
-    url: "/gym",
+      "Damview Fitness Club: 24-hour gym in Chitungwiza. Full equipment, 11 workout classes, memberships from $30 per month.",
+    url: `${SITE_URL}/gym`,
   },
   alternates: { canonical: `${SITE_URL}/gym` },
 };
@@ -41,97 +45,201 @@ export default async function GymPage() {
     "@context": "https://schema.org",
     "@type": ["SportsActivityLocation", "HealthClub"],
     "@id": `${SITE_URL}/gym#service`,
-    name: "Damview's Fitness Club — 24-Hour Gym in Chitungwiza",
-    description: "The only 24-hour gym in Chitungwiza. Memberships from $30/month with 11 workout classes. 30 minutes from Harare, at Damview Resort on Seke Road, Chikwanha.",
+    name: "Damview Fitness Club",
+    description:
+      "24-hour gym in Chitungwiza. Memberships from $30 per month with 11 workout classes. At Damview Resort on Seke Road, Chikwanha.",
     url: `${SITE_URL}/gym`,
     telephone: LOCAL_BUSINESS.telephone,
     address: LOCAL_BUSINESS.address,
     geo: LOCAL_BUSINESS.geo,
-    areaServed: LOCAL_BUSINESS.areaServed,
     openingHours: LOCAL_BUSINESS.openingHours,
-    hasMap: LOCAL_BUSINESS.hasMap,
     priceRange: "$",
-    provider: { "@id": `${SITE_URL}/#resort` },
   };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHero
-        eyebrow="Damview's Fitness Club"
-        title="More than a gym. It's a lifestyle."
-        subtitle="Standard membership from $30/month, with Premium add-ons available. A $10 one-time joining fee applies for new members."
-        image={GYM_IMAGE}
-      />
 
-      <section className="bg-dv-black py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Choose Your Membership"
-            title="Pick the tier that fits your lifestyle."
-            subtitle="Premium and Premium Plus are monthly add-ons on top of Standard, not separate memberships."
-            className="[&_h2]:text-dv-ivory [&_p]:text-dv-cream/75"
-          />
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {gymPackages.map((pkg) => (
-              <div key={pkg.id} className="rounded-2xl border border-dv-ivory/15 bg-dv-forest/40 p-6">
-                <h3 className="font-serif text-xl text-dv-sunshine">{pkg.name}</h3>
-                <p className="mt-1 font-promo text-sm tracking-wide text-dv-gold">
-                  {pkg.price === null ? "Price to be confirmed" : `$${pkg.price} / ${pkg.billingPeriod}`}
+      {/* ── HERO ───────────────────────────────────────────────────────── */}
+      <section className="relative h-[70vh] min-h-[480px] overflow-hidden bg-ink">
+        <Image
+          src={GYM_IMAGE}
+          alt="Inside Damview Fitness Club"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-ink/55" />
+        <div
+          className="absolute inset-0 flex flex-col justify-end pb-16"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="mx-auto w-full max-w-[1440px]">
+            <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/50">
+              Damview Fitness Club
+            </p>
+            <h1 className="font-serif text-[clamp(2.5rem,2rem+3vw,5rem)] font-light leading-[1.05] tracking-[-0.02em] text-cream">
+              More than a gym.
+            </h1>
+            <p className="mt-4 font-serif text-[1.1rem] font-light italic text-cream/70">
+              Open 24 hours, every day.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MEMBERSHIPS ────────────────────────────────────────────────── */}
+      <section className="bg-ink py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/40">
+            Membership
+          </p>
+          <h2 className="mb-4 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-cream">
+            Pick the tier that fits your lifestyle.
+          </h2>
+          <p className="mb-16 max-w-lg font-sans text-[15px] leading-relaxed text-cream/50">
+            Premium and Premium Plus are monthly add-ons on top of Standard, not separate
+            memberships. A one-time $10 joining fee applies for new members.
+          </p>
+
+          {/* three-column membership table */}
+          <div className="grid grid-cols-1 divide-y divide-white-soft/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {gymPackages.map((pkg, i) => (
+              <div
+                key={pkg.id}
+                className={`py-10 sm:px-10 sm:first:pl-0 sm:last:pr-0 ${
+                  i === 0 ? "" : "border-t border-white-soft/10 sm:border-t-0"
+                }`}
+              >
+                <p className="mb-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-cream/35">
+                  {i === 0 ? "Base" : `Add-on ${i}`}
                 </p>
-                <ul className="mt-4 flex flex-col gap-2 text-sm text-dv-cream/80">
+                <h3 className="font-serif text-[1.5rem] font-light text-cream">
+                  {i === 0 ? "Standard" : i === 1 ? "Premium" : "Premium Plus"}
+                </h3>
+                <p className="mt-2 font-sans text-[1.4rem] font-light tabular-nums text-moss">
+                  {pkg.price != null ? `$${pkg.price}` : "TBC"}
+                  <span className="ml-1 font-sans text-[13px] text-cream/35">/ month</span>
+                </p>
+                <ul className="mt-6 space-y-3">
                   {pkg.features.map((feature) => (
-                    <li key={feature}>• {feature}</li>
+                    <li key={feature} className="flex items-start gap-3">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 bg-moss" />
+                      <span className="font-sans text-[14px] leading-relaxed text-cream/65">
+                        {feature}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-sm text-dv-cream/60">
-            Plus a one-time $10 joining fee for all new members.
-          </p>
-        </Container>
+        </div>
       </section>
 
-      <section className="py-20">
-        <Container>
-          <SectionHeading eyebrow="See For Yourself" title="Inside our gym." subtitle="Real photos from the floor, not stock images." />
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {["/images/gym/real/gym-1.jpg", "/images/gym/real/gym-2.jpg", "/images/gym/real/gym-3.jpg"].map((src) => (
-              <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                <Image src={src} alt="Inside Damview's Fitness Club" fill className="object-cover" />
+      {/* ── PHOTOS ─────────────────────────────────────────────────────── */}
+      <section className="bg-paper py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+            See For Yourself
+          </p>
+          <h2 className="mb-14 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+            Inside our gym.
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {GYM_PHOTOS.map((src) => (
+              <div key={src} className="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src={src}
+                  alt="Inside Damview Fitness Club"
+                  fill
+                  className="object-cover transition-transform duration-[1.2s] hover:scale-105"
+                />
               </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="py-20">
-        <Container>
-          <SectionHeading eyebrow="Workout Services" title="Classes included with membership." />
-          <div className="mt-8 flex flex-wrap gap-2">
-            {WORKOUT_CLASSES.map((cls) => (
-              <span key={cls} className="rounded-full border border-dv-pool/30 bg-dv-pool/10 px-4 py-1.5 text-sm text-dv-black">
-                {cls}
-              </span>
+      {/* ── CLASSES ────────────────────────────────────────────────────── */}
+      <section className="bg-cream py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink/40">
+            Workout Services
+          </p>
+          <h2 className="mb-12 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
+            Classes included with membership.
+          </h2>
+          <div className="divide-y divide-ink/8">
+            {WORKOUT_CLASSES.map((cls, i) => (
+              <div key={cls} className="flex items-center gap-6 py-4">
+                <span className="w-6 font-sans text-[11px] font-medium text-ink/30">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-sans text-[16px] text-ink">{cls}</span>
+              </div>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="bg-dv-cream py-20">
-        <Container className="max-w-xl">
-          <SectionHeading eyebrow="Membership Enquiry" title="Ask about a membership." />
-          <div className="mt-8">
-            <SimpleEnquiryForm
-              intro="Hi, I'd like to enquire about a gym membership at Damview Resort."
-              submitLabel="Book Now on WhatsApp"
-              insertTarget={{ table: "gym_enquiries" }}
+      {/* ── ENQUIRY ────────────────────────────────────────────────────── */}
+      <section className="bg-forest py-24 lg:py-32">
+        <div
+          className="mx-auto max-w-[1440px]"
+          style={{ paddingLeft: "max(5vw, 20px)", paddingRight: "max(5vw, 20px)" }}
+        >
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-cream/40">
+                Membership Enquiry
+              </p>
+              <h2 className="mb-6 font-serif text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] font-light leading-[1.1] tracking-[-0.02em] text-cream">
+                Ask about a membership.
+              </h2>
+              <p className="font-sans text-[15px] leading-relaxed text-cream/60">
+                We will open a WhatsApp chat with your enquiry ready to send.
+              </p>
+              <div className="mt-10 space-y-4 border-t border-white-soft/10 pt-10">
+                {gymPackages.map((pkg, i) => (
+                  <div key={pkg.id} className="flex items-center justify-between">
+                    <span className="font-sans text-[14px] text-cream/60">
+                      {i === 0 ? "Standard" : i === 1 ? "Premium add-on" : "Premium Plus add-on"}
+                    </span>
+                    <span className="font-sans text-[14px] font-medium text-cream">
+                      {pkg.price != null ? `$${pkg.price} / month` : "TBC"}
+                    </span>
+                  </div>
+                ))}
+                <div className="flex items-center justify-between pt-2">
+                  <span className="font-sans text-[14px] text-cream/60">Joining fee (once-off)</span>
+                  <span className="font-sans text-[14px] font-medium text-cream">$10</span>
+                </div>
+              </div>
+            </div>
+
+            <GymEnquiry
+              packages={gymPackages.map((p, i) => ({
+                id: p.id,
+                label: i === 0 ? "Standard ($30/month)" : i === 1 ? "Premium add-on ($15/month)" : "Premium Plus add-on ($10/month)",
+              }))}
+              whatsappNumber={CONTACT_NUMBERS.primary}
             />
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );
