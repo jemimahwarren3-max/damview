@@ -57,7 +57,7 @@ export default async function RestaurantPage() {
       <section className="bg-[#FBF3EA]">
         <Container className="flex flex-col gap-0 lg:flex-row">
           <div className="flex flex-col gap-4 py-16 lg:sticky lg:top-16 lg:h-fit lg:w-[40%] lg:py-20 lg:pr-10">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-arch">
               <Image
                 src="/images/restaurant/real/interior.jpg"
                 alt="Inside the Dam Food Bar"
