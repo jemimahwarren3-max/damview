@@ -27,7 +27,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ blockId: string }> }): Promise<Metadata> {
   const { blockId } = await params;
   const block = await getRoomBlockById(blockId);
-  if (!block) return { title: `Accommodation, ${SITE_NAME}` };
+  // notFound() here so an unknown room answers 404, not a 200 shell.
+  if (!block) notFound();
 
   return {
     title: `${block.name}, ${SITE_NAME}`,

@@ -14,8 +14,9 @@ const FALLBACK_POSTS: BlogPost[] = [
       "https://images.pexels.com/photos/36567120/pexels-photo-36567120.jpeg?auto=compress&cs=tinysrgb&w=800",
     category: "news",
     published: true,
-    publishedAt: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
+    // Fixed date: new Date() here changed the post's date on every render.
+    publishedAt: "2026-12-07T00:00:00.000Z",
+    createdAt: "2026-12-07T00:00:00.000Z",
   },
 ];
 
@@ -48,7 +49,10 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     .eq("slug", slug)
     .eq("published", true)
     .single();
-  if (error || !data) return null;
+  // The blog page shows FALLBACK_POSTS while the table has no posts, so the
+  // same posts must open here too. Otherwise /blog links to a page that
+  // renders empty with a 200 status, which Google reports as a soft 404.
+  if (error || !data) return FALLBACK_POSTS.find((p) => p.slug === slug) ?? null;
 
   return mapPost(data as Record<string, unknown>);
 }
@@ -61,7 +65,10 @@ export async function getAllPostSlugs(): Promise<string[]> {
   const { data } = await blogTable(supabase)
     .select("slug")
     .eq("published", true);
-  return ((data ?? []) as { slug: string }[]).map((r) => r.slug);
+  const slugs = ((data ?? []) as { slug: string }[]).map((r) => r.slug);
+  // Keep the sitemap in step with the blog page, which falls back to
+  // FALLBACK_POSTS when the table is empty.
+  return slugs.length ? slugs : FALLBACK_POSTS.map((p) => p.slug);
 }
 
 function mapPost(row: Record<string, unknown>): BlogPost {

@@ -16,7 +16,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return {};
+  // notFound() here, not only in the page, so a missing post answers 404
+  // before any HTML streams instead of a 200 page with no content.
+  if (!post) notFound();
   return {
     title: post.title,
     description: post.excerpt,
