@@ -9,7 +9,7 @@ import type { BlogPost } from "@/types/blog";
  */
 export const SITE_POSTS: BlogPost[] = [
   {
-    id: "site-2026-12-31-things-to-do",
+    id: "site-2026-12-30-things-to-do",
     slug: "things-to-do-at-damview-resort",
     title: "Things to Do at Damview Resort: A Full Day Out Near Harare",
     excerpt:
@@ -29,8 +29,8 @@ export const SITE_POSTS: BlogPost[] = [
     coverImage: "/images/resort/damview-dam-panorama.jpg",
     category: "activities",
     published: true,
-    publishedAt: "2026-12-31T06:00:00.000Z",
-    createdAt: "2026-12-31T06:00:00.000Z",
+    publishedAt: "2026-12-30T18:00:00.000Z",
+    createdAt: "2026-12-30T18:00:00.000Z",
   },
   {
     id: "sample-1",
