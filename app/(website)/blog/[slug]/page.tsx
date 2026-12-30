@@ -73,7 +73,13 @@ export default async function BlogPostPage({
       url: SITE_URL,
     },
     url: `${SITE_URL}/blog/${post.slug}`,
-    ...(post.coverImage ? { image: post.coverImage } : {}),
+    ...(post.coverImage
+      ? {
+          image: post.coverImage.startsWith("http")
+            ? post.coverImage
+            : `${SITE_URL}${post.coverImage}`,
+        }
+      : {}),
   };
 
   return (
