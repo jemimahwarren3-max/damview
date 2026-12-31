@@ -9,6 +9,31 @@ import type { BlogPost } from "@/types/blog";
  */
 export const SITE_POSTS: BlogPost[] = [
   {
+    id: "site-2026-12-31-lodges",
+    slug: "lodges-in-chitungwiza-damview-rooms",
+    title: "Lodges in Chitungwiza: Rooms at Damview Resort from $25",
+    excerpt:
+      "Need a lodge in Chitungwiza? Damview has four room blocks from $25 for 12 hours, or $5 an hour. Here is how to pick a room and book it.",
+    content: [
+      "Whether you need a bed for the night after a wedding, a quiet place to rest on a long trip, or a few hours to freshen up after a day at the pool, Damview Resort in Chikwanha, Chitungwiza has a room for you. We are about 30 minutes from Harare along Seke Road, and we are open 24 hours, every day, so you can check in when it suits you.",
+      "Our rooms are in four blocks. Here is what each one costs for a 12-hour stay.",
+      "Garden Rooms (A Block): $25 for 12 hours.",
+      "Riverside Rooms (R Block): $25 for 12 hours.",
+      "Poolside Rooms (B Block): $30 for 12 hours.",
+      "Premier Rooms (F Block): $35 for 12 hours.",
+      "Only need a few hours? Every block can also be booked by the hour at $5 an hour, with a minimum of 2 hours. Guests who come for an event often use this to change and rest, and so do travellers passing through on Seke Road who want a break before the drive.",
+      "How to choose. If price matters most, the Garden and Riverside rooms give you our lowest rate. If you are here for a swim, a Poolside room keeps you next to the pool. For a special night, book one of our Premier rooms.",
+      "While you stay, the rest of the resort is right there: the pool, the Dam Food Bar with its braai and bars, the 24-hour Damview Fitness Club, and boat cruises and pedal boats on the dam.",
+      "How to book. Use the booking form on our Accommodation page. Enter your name, room type, check-in date and number of guests, and it opens a WhatsApp chat with your enquiry ready to send. Our team then confirms which rooms are free. You can also call us on 077 444 6001. Weekends and public holidays fill up first, so book a few days ahead if you can.",
+      "Find us in Chikwanha, along Seke Road, next to Zuva Service Station, Chitungwiza.",
+    ].join("\n\n"),
+    coverImage: "/images/accommodation/real/room-1.jpg",
+    category: "accommodation",
+    published: true,
+    publishedAt: "2026-12-31T05:00:00.000Z",
+    createdAt: "2026-12-31T05:00:00.000Z",
+  },
+  {
     id: "site-2026-12-30-things-to-do",
     slug: "things-to-do-at-damview-resort",
     title: "Things to Do at Damview Resort: A Full Day Out Near Harare",
