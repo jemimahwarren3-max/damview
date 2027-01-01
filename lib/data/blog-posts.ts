@@ -9,6 +9,30 @@ import type { BlogPost } from "@/types/blog";
  */
 export const SITE_POSTS: BlogPost[] = [
   {
+    id: "site-2027-01-01-wedding-venue",
+    slug: "dam-side-wedding-venue-near-harare",
+    title: "Planning a Wedding at a Dam-Side Venue Near Harare",
+    excerpt:
+      "Thinking of a dam-side wedding near Harare? Here is how to plan the ceremony, photos, food and guest rooms at Damview Resort in Chitungwiza, and how to get a quote.",
+    content: [
+      "Planning a wedding near Harare and want something more memorable than a hall? A dam-side venue gives you open water, wide skies and sunset light for your photos. Damview Resort sits on the dam in Chikwanha, along Seke Road in Chitungwiza, about 30 minutes from Harare, and we host weddings and receptions right by the water.",
+      "Here is what to think about when you plan a wedding at a venue like ours, and what Damview offers at each step.",
+      "Start with your guest count and date. Before anything else, decide roughly how many guests you are inviting and which dates work for you. These two answers shape everything else, from seating to food to how early you should book. Weekends and public holidays fill up first, so the earlier you ask about a date, the better.",
+      "Plan the ceremony and the reception spaces. Our grounds have outdoor gazebos with seating, which work well for a ceremony, speeches or a shaded area for older guests. After the ceremony, the reception can move to the dance floor, with a resident DJ to keep it going into the night.",
+      "Time your photos with the light. The best wedding photos at a dam-side venue are taken in the last hour before sunset, when the light is soft and warm over the water. Ask your photographer to plan the couple's portraits for that window, and use the scenic spots around the resort for family and bridal party photos.",
+      "Think about food and drinks early. We have a fully stocked bar, and our butchery and braai mean you can plan a reception meal your guests will talk about. Tell us what you have in mind when you ask for a quote, and we will work out the details with you.",
+      "Look after guests who travel. Many guests will drive in from Harare or further away. Damview has ample parking, and our on-site rooms mean the couple, family members or the bridal party can stay the night instead of driving home late. Rooms start from $25 for a 12-hour stay.",
+      "Give guests something to do between moments. There are often long gaps at weddings while photos are taken or the hall is set up. At Damview, guests can enjoy the pool, the views and the bar while they wait, so the day never drags.",
+      "How to get a quote. Go to our Events page and fill in the short form with your name, the type of event, your preferred date, roughly how many guests, and anything else we should know. It sends your request to us on WhatsApp, and we reply with a quotation for your day. You can also call us on 077 444 6001.",
+      "Come and see the venue before you decide. We are open 24 hours, every day, at Chikwanha, along Seke Road, next to Zuva Service Station, Chitungwiza.",
+    ].join("\n\n"),
+    coverImage: "/images/resort/damview-sunset.jpg",
+    category: "events",
+    published: true,
+    publishedAt: "2027-01-01T05:00:00.000Z",
+    createdAt: "2027-01-01T05:00:00.000Z",
+  },
+  {
     id: "site-2026-12-31-lodges",
     slug: "lodges-in-chitungwiza-damview-rooms",
     title: "Lodges in Chitungwiza: Rooms at Damview Resort from $25",
