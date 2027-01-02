@@ -9,6 +9,28 @@ import type { BlogPost } from "@/types/blog";
  */
 export const SITE_POSTS: BlogPost[] = [
   {
+    id: "site-2027-01-02-birthday-ideas",
+    slug: "birthday-party-ideas-damview-resort",
+    title: "Birthday Party Ideas at Damview Resort Near Harare",
+    excerpt:
+      "Birthday ideas for kids, teens and adults at Damview Resort in Chitungwiza: trampolines, quad bikes, boat cruises, a braai and a DJ, with activities from $3 each.",
+    content: [
+      "Looking for a birthday venue near Harare that gives your guests more to do than sit and eat? Damview Resort in Chikwanha, Chitungwiza, about 30 minutes from Harare along Seke Road, has a pool, a dam, activities for every age and a bar and braai to keep the party going. Here are some ideas for planning a birthday here.",
+      "For a kids' birthday. Children rarely sit still, so plan the party around things to do. The trampolines are a favourite, and pedal boats let a family paddle out onto the water together. A guided horse ride can be the highlight of the day for a first-timer. Most of our activities cost $3 per person, which makes it easy to budget for a group.",
+      "For a teenager's birthday. Older children and teenagers love a bit of adventure. Quad biking on the off-road trails around the grounds and a ride on the zip line are both $3 per person. Round off the afternoon with a game on the soccer field or at the pool tables.",
+      "For an adult's birthday. Keep it relaxed with a boat cruise on the dam at $5 per person, followed by food and drinks by the water. Our bars are fully stocked, and the butchery and braai mean you can plan a proper meal for your guests. As the evening goes on, the resident DJ and dance floor turn the day into a party.",
+      "For a family celebration. Birthdays for parents and grandparents often bring everyone together. Ask us about using one of the gazebos, with shade and seating for the older guests, let the children swim and play, and take the group photos by the water in the late afternoon light.",
+      "Keep the costs simple. Entrance is $2 on weekdays and $3 on weekends and public holidays, and it covers the pool, the gym and the grounds. Activities are paid per person, so guests can choose what they want to do. If the party runs late, rooms start from $25 for a 12-hour stay, so nobody has to drive home tired.",
+      "Plan ahead for a big group. Weekends and public holidays are our busiest days. If you are bringing a large group, use the form on our Events page to tell us the date and roughly how many guests, and we will send you a quotation on WhatsApp. You can also call us on 077 444 6001.",
+      "Find us in Chikwanha, along Seke Road, next to Zuva Service Station, Chitungwiza. We are open 24 hours, every day.",
+    ].join("\n\n"),
+    coverImage: "/images/resort/pool-damside.jpg",
+    category: "events",
+    published: true,
+    publishedAt: "2027-01-02T05:00:00.000Z",
+    createdAt: "2027-01-02T05:00:00.000Z",
+  },
+  {
     id: "site-2027-01-01-wedding-venue",
     slug: "dam-side-wedding-venue-near-harare",
     title: "Planning a Wedding at a Dam-Side Venue Near Harare",
